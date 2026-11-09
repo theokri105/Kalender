@@ -38,11 +38,16 @@ FINAL_START = date(2026, 11, 23)      # sal 06:00-17:30 (helg 17:00), ingen gym
 # Innhold i blokker som allerede er passert låses, så de ikke får nytt innhold når planen endres.
 # Ved hver ny endring: sett FREEZE_DATE til første dag som skal planlegges på nytt, og LOCKED til
 # hvor langt hvert fag var planlagt før den dagen (BUD1 i sider, TECH1 i seksjonsvekt, TECH2 i ukeemner).
-FREEZE_DATE = date(2026, 11, 1)
-LOCKED = {"BUD1": 0, "TECH1": 0.0, "TECH2": 0.0}    # 31.10: TECH1 og BUD1 starter på nytt fra begynnelsen 1.11
+FREEZE_DATE = date(2026, 11, 10)
+# 9.11 (Stig): TECH1 ferdig t.o.m. kap. 8 (vekt 14.5 = t.o.m. 8.6); BUD1 lest t.o.m. kap. 5 og litt av kap. 6
+# (138 = start kap. 6, s. 144); TECH2 ikke startet (0 - blokkene før 10.11 merkes "ikke gjort").
+LOCKED = {"BUD1": 138, "TECH1": 14.5, "TECH2": 0.0}
 BEDTIME_READING = ("19:30", "20:30")   # kveldslesing BUD1 kvelden før hver BUD1-økt på sal
 TECH1_CHAPTERS_FROM = date(2026, 10, 29)
-TECH2_REVIEW_FROM = date(2026, 11, 19)
+# TECH2 på vent 10.-19.11 (Stig 9.11): TECH2-tiden blir "Gå igjennom der du henger etter".
+# Fra 20.11 tungt på TECH2 som "Home exam preparation" - Stig velger selv hva han jobber med.
+TECH2_HOLD_FROM = date(2026, 11, 10)
+TECH2_REVIEW_FROM = date(2026, 11, 20)
 
 # Annet fag i helgenes progresjonsblokk (11:30-12:30) når helgen er "normal"
 WEEKEND_SECOND = {
@@ -333,11 +338,11 @@ PAUSE_DESC = {
 WORKOUT_DESC = ("Treningspause (styrke), 2 t. Normalt rundt 11:30-13:30; flyttes rundt "
                 "forelesninger og workshops, og legges der et fag slutter så den også er "
                 "pausen ved fagbytte.")
-TECH2_REVIEW = ("Grinde på SAL: TECH2 - repetisjon og øving før hjemmeeksamen",
+TECH2_REVIEW = ("Grinde på SAL: TECH2 - Home exam preparation",
                 "Hjemmeeksamen 23.-25.11 (3 dager, grupper på 2-3, 30 %). "
-                "Gå gjennom NumPy, pandas og matplotlib (uke 40-44) og gjør øvingsarkene på nytt der du er usikker. "
-                "Grunnleggende Python (uke 34-39) tar du etter BUD1-eksamen - trenger hjemmeeksamen det, bruk disse dagene. "
+                "Du velger selv hva du jobber med (Stig 9.11). "
                 "Info om hjemmeeksamen kommer på Canvas. " + TECH2_MATERIAL)
+TECH2_HOLD_DESC = ("TECH2 er satt på vent til 20.11 (Stig 9.11). " + CATCHUP_DESC)
 
 
 def sal(d: date, spec: list) -> list[Ev]:
@@ -353,6 +358,8 @@ def sal(d: date, spec: list) -> list[Ev]:
         elif t == "T2":
             if d >= TECH2_REVIEW_FROM:
                 out.append(Ev(d, s, e, TECH2_REVIEW[0], TECH2_REVIEW[1], kind="TECH2"))
+            elif d >= TECH2_HOLD_FROM:
+                out.append(Ev(d, s, e, "Gå igjennom der du henger etter", TECH2_HOLD_DESC, kind="CATCHUP"))
             else:
                 out.append(Ev(d, s, e, "", kind="TECH2", queue="TECH2"))
         elif t == "B":
@@ -454,6 +461,13 @@ EA3_DESC = ("650-850 ord. Flyttet fra 30.10 fordi informasjonen manglet. Struktu
             "og samfunn 5) Conclusion.\nNB: Generativ KI er ikke tillatt i utarbeidelsen av teksten. "
             "Leveres samlet i porteføljen 21.11 (frist 27.11 kl. 12:00).")
 
+SOC1_MODULES = ("Modul 1: Technological change, economic growth, and sustainability at the "
+                "country level. Modul 2: Technological change, labor markets, and product markets. "
+                "Modul 3: Technological change and the firm. Modul 4: Technological change and "
+                "political structure.")
+SOC1_PREP_EARLY = ("Muntlig eksamen, 30 min, individuell, bestått/ikke bestått (SOC1 course information). "
+                   + SOC1_MODULES + " Pensum i Leganto. Mock exam onsdag 11.11 kl. 12:15 (summary lecture).")
+
 SPECIAL = {
     date(2026, 10, 27): [
         X("07:00", "09:55", "Grinde på SAL: TECH1 - oversikt (ikke kapittelarbeid)",
@@ -539,12 +553,39 @@ SPECIAL = {
           "Tid antatt ut fra fast SOC1-tid mandag 14:15-16:00 - sjekk TimeEdit."),
         ("16:00", "18:00", "W"), ("18:00", "19:00", "B"),
     ],
+    # Tir 10.11 (Stig 9.11): SOC1 2 t før trening, resten av COM1 EA3 (~2,5 t). BUD1-økta flyttes 1 t tidligere.
+    date(2026, 11, 10): [
+        ("07:00", "09:00", "T1"), ("09:00", "09:30", "P"),
+        X("09:30", "11:30", "Grinde på SAL: SOC1 - forbered muntlig eksamen (før mock exam onsdag)",
+          SOC1_PREP_EARLY, "SOC1"),
+        ("11:30", "13:30", "W"),
+        X("13:30", "16:00", "Grinde på SAL: COM1 - EA3 refleksjonstekst: fullfør (ca. 2,5 t igjen)", EA3_DESC, "COM1"),
+        ("16:00", "16:30", "P"), ("16:30", "18:00", "B"), ("18:00", "18:30", "P"),
+        ("18:30", "19:00", "T1"),
+    ],
+    # Ons 11.11 (Stig 9.11): SOC1 2 t rett før summary lecture/mock exam; treningen etter forelesningen.
     date(2026, 11, 11): [
-        ("07:00", "11:55", "T1"), ("11:55", "12:15", "P20"),
+        ("07:00", "09:25", "T1"), ("09:25", "09:55", "P"),
+        X("09:55", "11:55", "Grinde på SAL: SOC1 - forbered mock exam", SOC1_PREP_EARLY, "SOC1"),
+        ("11:55", "12:15", "P20"),
         L("12:15", "14:00", "Forelesning SOC1 - summary lecture og mock exam",
           "SOC1-plan, 11.11. Tid antatt ut fra fast SOC1-tid onsdag 12:15-14:00 - sjekk TimeEdit."),
         ("14:00", "16:00", "W"), ("16:00", "17:00", "T2"), ("17:00", "17:30", "P"),
         ("17:30", "19:00", "B"),
+    ],
+    # Tor 12.11: den ledige TECH2-tiden brukes på eksamensarket (frist 23:59 i dag)
+    date(2026, 11, 12): [
+        ("07:00", "12:00", "T1"), ("12:00", "14:00", "W"),
+        X("14:00", "17:00", "Grinde på SAL: SOC1 - preparatory exam sheet (frist 23:59)",
+          "TECH2 er på vent til 20.11, så denne tida går til eksamensarket som skal leveres i kveld kl. 23:59 "
+          "(dokumentet ligger på Canvas, SOC1-plan). Ferdig før tida? Gå igjennom der du henger etter.", "SOC1"),
+        ("17:00", "17:30", "P"), ("17:30", "19:00", "B"),
+    ],
+    # Fre 20.11-søn 22.11: tungt på TECH2 før hjemmeeksamen (Stig 9.11)
+    date(2026, 11, 20): [
+        ("07:00", "09:00", "T1"), ("09:00", "09:30", "P"), ("09:30", "11:30", "T2"),
+        ("11:30", "13:30", "W"), ("13:30", "16:30", "T2"), ("16:30", "17:00", "P"),
+        ("17:00", "18:00", "B"),
     ],
     # --- helger med spesialinnhold ---
     date(2026, 10, 31): [
@@ -562,20 +603,18 @@ SPECIAL = {
         ("14:00", "14:30", "P"), ("14:30", "16:00", "C"),
     ],
     date(2026, 11, 21): [
-        X("10:00", "14:00", "Grinde på SAL: COM1 - EA1 individuell presentasjon: endelig versjon",
-          "4 t: implementer feedbacken fra første forsøk og spill inn på nytt. Flyttet fra 26.11 "
-          "fordi TECH1 har prioritet den uka. Endelig frist 27.11.", "COM1"),
-        X("14:00", "15:00", "Grinde på SAL: COM1 - siste kontroll + lever porteføljen i WISEflow",
+        X("10:00", "10:30", "Grinde på SAL: COM1 - siste kontroll + lever porteføljen i WISEflow",
           "Porteføljen = EA1, EA2 og EA3. COM1 course outline: «Full portfolio» 13.11-27.11, "
-          "frist 27.11 kl. 12:00. Sjekk at innleveringen i WISEflow er åpen.", "COM1"),
-        ("15:00", "15:30", "P"), ("15:30", "16:00", "C"),
+          "frist 27.11 kl. 12:00. Sjekk at innleveringen i WISEflow er åpen. Er alt klart lørdag 14.11, "
+          "kan du levere allerede da.", "COM1"),
+        ("10:30", "11:00", "P"), ("11:00", "12:00", "T1"), ("12:00", "12:30", "P"),
+        ("12:30", "16:00", "T2"),
+    ],
+    date(2026, 11, 22): [
+        ("10:00", "11:00", "T1"), ("11:00", "11:30", "P"), ("11:30", "16:00", "T2"),
     ],
 }
 
-SOC1_MODULES = ("Modul 1: Technological change, economic growth, and sustainability at the "
-                "country level. Modul 2: Technological change, labor markets, and product markets. "
-                "Modul 3: Technological change and the firm. Modul 4: Technological change and "
-                "political structure.")
 
 
 def soc1_prep_days():
@@ -614,6 +653,21 @@ def prep_day(d, i):
     spec = [X("10:00", "13:00", title, desc, "SOC1"), ("13:00", "13:30", "P"),
             ("13:30", "16:00", "C")]
     return gym(d) + sal(d, spec) + evening_normal(d, clean=(d.weekday() == 6))
+
+
+# Lør 14.11 (Stig 9.11): COM1 EA1 ferdig i dag - 2 t på sal 12-14, så hjem og fullfør til 19:00.
+# SOC1-forberedelsen kortes til 1,5 t (de 2+2 t tirsdag/onsdag dekker resten).
+# NB: flyttes SOC1-eksamen, må denne dagen sjekkes på nytt.
+SPECIAL[date(2026, 11, 14)] = [
+    X("10:00", "11:30", soc1_prep_block(2)[0], soc1_prep_block(2)[1], "SOC1"),
+    ("11:30", "12:00", "P"),
+    X("12:00", "14:00", "Grinde på SAL: COM1 - EA1 individuell presentasjon: endelig versjon",
+      "Implementer feedbacken fra første forsøk og spill inn på nytt. Fortsetter hjemme til 19:00. "
+      "Endelig frist (porteføljen) 27.11 kl. 12:00.", "COM1"),
+    X("14:00", "19:00", "COM1 - gå hjem og fullfør EA1-presentasjonen (til 19:00)",
+      "Gå hjem og bli ferdig med EA1: implementer feedbacken og spill inn endelig versjon. "
+      "Ferdig før 19:00? Sjekk porteføljen (EA1-EA3) og lever gjerne i WISEflow.", "COM1"),
+]
 
 
 # --- sluttperioden -------------------------------------------------------------
@@ -760,9 +814,7 @@ def build_day(d: date) -> list[Ev]:
     if d >= FINAL_START:
         return final_day(d)
     prep = soc1_prep_days()
-    if d in prep:
-        if d in SPECIAL:
-            raise ValueError(f"SOC1-forberedelse kolliderer med spesialdag {d} - lag egen plan for dagen.")
+    if d in prep and d not in SPECIAL:   # spesialdag vinner (f.eks. 14.11); sjekk den hvis eksamen flyttes
         return prep_day(d, prep.index(d) + 1)
     weekend = d.weekday() >= 5
     spec = SPECIAL.get(d) or (weekend_spec(d) if weekend else weekday_spec(d))
@@ -1038,10 +1090,16 @@ def build() -> list[Ev]:
         past = [b for b in q(name) if b.d < FREEZE_DATE]
         future = [b for b in q(name) if b.d >= FREEZE_DATE]
         if past:
-            if not LOCKED[name]:
+            if LOCKED[name]:
+                allocs[name](past, 0, LOCKED[name])
+            elif name == "TECH2":   # 9.11: TECH2 ble ikke startet - blokkene står som ikke gjort
+                for b in past:
+                    b.title = "Grinde på SAL: TECH2 (ikke gjort - TECH2 starter igjen 20.11)"
+                    b.desc = "TECH2 ble ikke startet 2.-9.11 (Stig 9.11). Fra 20.11: Home exam preparation."
+            else:
                 raise ValueError(f"{name}: blokker før FREEZE_DATE, men LOCKED[{name!r}] er 0")
-            allocs[name](past, 0, LOCKED[name])
-        allocs[name](future, LOCKED[name], totals[name])
+        if future:
+            allocs[name](future, LOCKED[name], totals[name])
 
     # Kveldslesing BUD1: kvelden før hver BUD1-økt på sal leses sidene til økta (uten oppgavedelen).
     for b in q("BUD1"):

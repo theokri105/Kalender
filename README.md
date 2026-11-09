@@ -35,7 +35,7 @@ Claude has push access to this repository (GitHub connected 27.10.2026) and push
 Fallback if that access is ever lost: Claude sends a new `plan.ics` (and `build_calendar.py`), and Stig uploads them over
 the old files (GitHub → Add file → Upload files → Commit changes). The subscription URL stays the same.
 
-## Rules agreed with Stig (latest instruction wins – last changed 31.10.2026)
+## Rules agreed with Stig (latest instruction wins – last changed 9.11.2026)
 
 **Weekdays before 23.11:** wake 05:15 · run 05:35–06:15 · shower + to NHH · sal 07:00–19:00 Mon–Thu,
 07:00–18:00 Fri · bed 20:00. No running after school, no dinner block. Evenings before a BUD1 sal session:
@@ -63,17 +63,26 @@ from 2.11 2.5 h/day rising to 4 h/day until 18.11, review 19–22.11, home exam 
 Until the BUD1 exam only NumPy, pandas and matplotlib (topics of weeks 40–44); basic Python (weeks 34–39),
 git/VS Code and AI week (45) wait until after the BUD1 exam: 10–11.12 learn basics, 12.12 AI week + review,
 13–15.12 mock exams. Exam 16.12. No TECH2 lectures/workshops after week 45 (lecture 4.11, workshop 6.11 kept).
+**Changed 9.11:** Stig did no TECH2 2.–9.11 (those blocks are marked "not done"). TECH2 is on hold 10.–19.11 – its
+time becomes "Gå igjennom der du henger etter" (Thu 12.11: SOC1 exam sheet). From Fri 20.11 heavy TECH2, blocks titled
+"Home exam preparation" (Stig chooses the content): Fri 20.11 5 h (TECH1 cut to 2 h), Sat 21.11 3.5 h, Sun 22.11 4.5 h.
 
 **BUD1:** not started 27.10–31.10; Drury ch. 1–10, 12, 14–16 restart from ch. 1 on Sun 1.11 and run evenly by pages
 to 20.11 (must be done by 23.11). The evening before each BUD1 sal session: bedtime reading 19:30–20:30 of that
 session's pages (skip assessment material); the sal session is for the important points and the exercises.
 26–30.11 only 30 min revision 19:30–20:00; 2–8.12 7 h/day mock exams (rest of the day = catch-up); exam 9.12 09:00–12:00.
 
+**TECH1 / BUD1 position 9.11:** TECH1 done through ch. 8 → from 9.1 on Tue 10.11. BUD1 read through ch. 5 and part of
+ch. 6 → restarts at ch. 6 (p. 144) on Tue 10.11 (skip what is already read); same number of BUD1 sessions, still done 20.11.
+
 **SOC1:** final term paper and reflection note 2 delivered; oral exam date is a placeholder (16.11); the 3 days before the exam:
 SOC1 takes about half of the sal time (4 h 45 on a weekday, 3 h on a weekend day).
+Extra (9.11): 2 h SOC1 before the workout Tue 10.11 (09:30–11:30) and 2 h right before the summary lecture/mock exam
+Wed 11.11 (09:55–11:55; workout after the lecture). Sat 14.11 SOC1 prep is 1.5 h (10:00–11:30) because of COM1.
 
-**COM1:** EA3 (whole text, 4 h) Sat 7.11 – moved from 30.10 because information was missing; EA1 (4 h) + portfolio submission Sat 21.11
-(moved earlier because TECH1 has priority). Deadline 27.11 12:00.
+**COM1 (changed 9.11):** EA3 started Sat 7.11; the last ~2.5 h Tue 10.11 13:30–16:00. EA1 individual presentation finished
+Sat 14.11: sal 12:00–14:00, then home and finish until 19:00. Portfolio check + submission Sat 21.11 10:00–10:30
+(or already 14.11). Deadline 27.11 12:00.
 
 **From 23.11 to 16.12:** wake 05:00 · sal 06:00–19:00 Mon–Thu, 06:00–17:30 Fri, 06:00–17:00 weekends ·
 workout 11:30–13:30 Mon–Fri, except Fri 27.11 and Fri 11.12 (TECH1/TECH2 exam days later that week would lose 2 h) ·

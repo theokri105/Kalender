@@ -2,7 +2,7 @@
 
 Matematikk – Sydsæter, Essential Mathematics for Economic Analysis. Eksamen 1.12: 4 t skoleeksamen, penn og papir, uten kalkulator.
 
-Generert fra Grindeplan H26 31.10.2026 – samme innhold som kalenderen. Ikke rediger her; endringer gjøres i build_calendar.py.
+Generert fra Grindeplan H26 09.11.2026 – samme innhold som kalenderen. Ikke rediger her; endringer gjøres i build_calendar.py.
 
 
 ## Uke 44
@@ -22,44 +22,48 @@ Generert fra Grindeplan H26 31.10.2026 – samme innhold som kalenderen. Ikke re
   6.5 A Brief Introduction to Limits; 6.7 Sums, Products, and Quotients
 
 ## Uke 45
-- **man 2.11 07:00–09:55** – TECH1 – 7.1, 7.4  
-  7.1 Implicit Differentiation; 7.4 Linear Approximations
+- **man 2.11 07:00–09:55** – TECH1 – 6.7 (forts.), 7.1, 7.4  
+  6.7 Sums, Products, and Quotients (forts.); 7.1 Implicit Differentiation; 7.4 Linear Approximations
 - **man 2.11 18:30–19:00** – TECH1 – 7.4 (forts.)  
   7.4 Linear Approximations (forts.)
-- **tir 3.11 07:00–12:30** – TECH1 – 7.4 (forts.), 7.5–7.7  
-  7.4 Linear Approximations (forts.); 7.5 Polynomial Approximations; 7.6 Taylor's Formula; 7.7 Elasticities
-- **ons 4.11 07:00–07:55** – TECH1 – 7.7 (forts.)  
-  7.7 Elasticities (forts.)
-- **ons 4.11 10:30–11:55** – TECH1 – 7.11–7.12  
-  7.11 Infinite Sequences (bare første del); 7.12 L'Hôpital's Rule
-- **tor 5.11 07:00–12:30** – TECH1 – 7.12 (forts.), 8.1–8.2  
-  7.12 L'Hôpital's Rule (forts.); 8.1 Intuition; 8.2 Definitions
-- **fre 6.11 07:00–11:55** – TECH1 – 8.3–8.5  
-  8.3 General Properties; 8.4 First Derivative Tests; 8.5 Second Derivative Tests
-- **søn 8.11 10:00–11:00** – TECH1 – 8.5 (forts.)  
-  8.5 Second Derivative Tests (forts.)
+- **tir 3.11 07:00–12:30** – TECH1 – 7.4 (forts.), 7.5–7.6  
+  7.4 Linear Approximations (forts.); 7.5 Polynomial Approximations; 7.6 Taylor's Formula
+- **ons 4.11 07:00–07:55** – TECH1 – 7.7  
+  7.7 Elasticities
+- **ons 4.11 10:30–11:55** – TECH1 – 7.7 (forts.), 7.11  
+  7.7 Elasticities (forts.); 7.11 Infinite Sequences (bare første del)
+- **tor 5.11 07:00–12:30** – TECH1 – 7.11 (forts.), 7.12, 8.1–8.2  
+  7.11 Infinite Sequences (bare første del) (forts.); 7.12 L'Hôpital's Rule; 8.1 Intuition; 8.2 Definitions
+- **fre 6.11 07:00–11:55** – TECH1 – 8.2 (forts.), 8.3–8.4  
+  8.2 Definitions (forts.); 8.3 General Properties; 8.4 First Derivative Tests
+- **søn 8.11 10:00–11:00** – TECH1 – 8.4 (forts.)  
+  8.4 First Derivative Tests (forts.)
 
 ## Uke 46
-- **man 9.11 07:00–11:25** – TECH1 – 8.6, 9.1–9.2  
-  8.6 Inflection Points; 9.1 Extreme Points; 9.2 Simple Tests for Extreme Points
-- **tir 10.11 07:00–12:00** – TECH1 – 9.2 (forts.), 9.3, 9.5–9.6  
+- **man 9.11 07:00–11:25** – TECH1 – 8.5–8.6  
+  8.5 Second Derivative Tests; 8.6 Inflection Points
+- **tir 10.11 07:00–09:00** – TECH1 – 9.1–9.2  
+  9.1 Extreme Points; 9.2 Simple Tests for Extreme Points
+- **tir 10.11 18:30–19:00** – TECH1 – 9.2 (forts.)  
+  9.2 Simple Tests for Extreme Points (forts.)
+- **ons 11.11 07:00–09:25** – TECH1 – 9.2 (forts.), 9.3, 9.5–9.6  
   9.2 Simple Tests for Extreme Points (forts.); 9.3 Economic Examples (anvendelse); 9.5 Further Economic Examples (anvendelse); 9.6 Local Extreme Points
-- **ons 11.11 07:00–11:55** – TECH1 – 9.6 (forts.), 10.1–10.3  
+- **tor 12.11 07:00–12:00** – TECH1 – 9.6 (forts.), 10.1–10.3  
   9.6 Local Extreme Points (forts.); 10.1 Indefinite Integrals; 10.2 Area and Definite Integrals; 10.3 Properties of Definite Integrals
-- **tor 12.11 07:00–12:00** – TECH1 – 10.3 (forts.), 10.4–10.6  
-  10.3 Properties of Definite Integrals (forts.); 10.4 Economic Applications (anvendelse); 10.5 Integration by Parts; 10.6 Integration by Substitution
-- **fre 13.11 07:00–08:45** – TECH1 – 10.6 (forts.), 10.7  
-  10.6 Integration by Substitution (forts.); 10.7 Infinite Intervals of Integration
+- **fre 13.11 07:00–08:45** – TECH1 – 10.3 (forts.), 10.4  
+  10.3 Properties of Definite Integrals (forts.); 10.4 Economic Applications (anvendelse)
 
 ## Uke 47
-- **tir 17.11 07:00–11:30** – TECH1 – 10.7 (forts.), 11.1–11.2  
-  10.7 Infinite Intervals of Integration (forts.); 11.1 Interest Periods and Effective Rates; 11.2 Continuous Compounding
-- **ons 18.11 07:00–11:30** – TECH1 – 11.2 (forts.), 11.3–11.4  
-  11.2 Continuous Compounding (forts.); 11.3 Present Value; 11.4 Geometric Series
-- **tor 19.11 07:00–11:00** – TECH1 – 11.4 (forts.), 11.5–11.6  
-  11.4 Geometric Series (forts.); 11.5 Total Present Value; 11.6 Mortgage Repayments
-- **fre 20.11 07:00–10:30** – TECH1 – 11.6 (forts.), 11.7–11.8  
-  11.6 Mortgage Repayments (forts.); 11.7 Internal Rate of Return; 11.8 A Glimpse at Difference Equations
+- **tir 17.11 07:00–11:30** – TECH1 – 10.5–10.7  
+  10.5 Integration by Parts; 10.6 Integration by Substitution; 10.7 Infinite Intervals of Integration
+- **ons 18.11 07:00–11:30** – TECH1 – 11.1–11.3  
+  11.1 Interest Periods and Effective Rates; 11.2 Continuous Compounding; 11.3 Present Value
+- **tor 19.11 07:00–11:00** – TECH1 – 11.3 (forts.), 11.4–11.6  
+  11.3 Present Value (forts.); 11.4 Geometric Series; 11.5 Total Present Value; 11.6 Mortgage Repayments
+- **fre 20.11 07:00–09:00** – TECH1 – 11.6 (forts.), 11.7  
+  11.6 Mortgage Repayments (forts.); 11.7 Internal Rate of Return
+- **lør 21.11 11:00–12:00** – TECH1 – 11.7 (forts.), 11.8  
+  11.7 Internal Rate of Return (forts.); 11.8 A Glimpse at Difference Equations
 - **søn 22.11 10:00–11:00** – TECH1 – 11.8 (forts.)  
   11.8 A Glimpse at Difference Equations (forts.)
 
