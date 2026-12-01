@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 
 # ---------------------------------------------------------------------------
 # CHANGELOG (newest first)
+# 2026-12-01  v2: 11.-14.12 = four mock exams (option A); depth + sparring in blocks; compendium in buffer.
 # 2026-12-01  First version: skeleton D1-D14, fixed events, exam 16.12 (time TBC).
 # ---------------------------------------------------------------------------
 
@@ -45,11 +46,12 @@ class Ev:
 WARMUP_DESC = ("15 min. Write yesterday's key syntax from memory on a blank page, then check against the "
                "cheat sheet. Then 3-4 quick questions on earlier days' topics (from the work chat).")
 TEST_DESC = ("Timed, closed book: cheat sheet only, no notes, no AI. Start on time. "
+             "Includes 1-2 explain-why / predict-the-output questions. "
              "From day 4: always 1-2 core Python tasks + 1 item from the mistake log.")
 REVIEW_DESC = ("Mark against the marking criteria in the state file. Every mistake -> one line in the mistake "
                "log (what, why, correct pattern). Redo every task that lost points.")
-BUFFER_DESC = ("Finish what the blocks did not. Then write the progress report (format in the state file) "
-               "and paste it into the planner chat -> tomorrow's plan + next work-chat prompt.")
+BUFFER_DESC = ("Finish what the blocks did not. Then: progress report (paste into the planner chat -> tomorrow's "
+               "plan + next prompt) and the compendium file TECH2-compendium-DNN.md (upload it to the project).")
 
 
 def weekday(d: date, b1: tuple, b2: tuple, b3: tuple, test: str, warmup: str = "Warm-up: recall") -> list[Ev]:
@@ -84,9 +86,10 @@ def weekend(d: date, b1: tuple, b2: tuple, test: str, sunday: bool) -> list[Ev]:
     return evs
 
 
-def mock(d: date, n: int, weekend_day: bool, sunday: bool = False) -> list[Ev]:
+def mock(d: date, n: int, weekend_day: bool, sunday: bool = False, next_mock: bool = True) -> list[Ev]:
     mdesc = (f"Mock exam {n}: 3 hours, exam conditions as in Schoolyear: VS Code + Jupyter, cheat sheet only, "
-             "no notes, no internet, no AI. Phone away. Move to the real exam clock time once it is known.")
+             "no notes, no internet, no AI. Phone away. Files come from the mock chat opened the evening before; "
+             "do not open them before 07:00. Move to the real exam clock time once it is known.")
     evs = [
         Ev(d, "warmup", "06:45", "07:00", "Set up mock: files, cheat sheet, phone away", ""),
         Ev(d, "mock", "07:00", "10:00", f"MOCK EXAM {n} (3 h)", mdesc),
@@ -98,15 +101,18 @@ def mock(d: date, n: int, weekend_day: bool, sunday: bool = False) -> list[Ev]:
         Ev(d, "gym", "13:30", "16:30", "Workout, run, dinner", "", "Fixed"),
     ]
     if weekend_day:
-        evs.append(Ev(d, "recap", "16:30", "17:00", "Recap + progress report",
-                      "Progress report to the planner chat. Study day ends 17:00."))
+        evs.append(Ev(d, "recap", "16:30", "17:00", "Recap + progress report + compendium",
+                      "Progress report to the planner chat, compendium file to the project, open tomorrow's "
+                      "mock chat. Study day ends 17:00."))
         if sunday:
             evs.append(Ev(d, "clean", "18:00", "19:00", "Cleaning", "", "Fixed"))
     else:
         evs += [
             Ev(d, "repair2", "16:30", "17:30", f"Repair from mock {n}: second topic", ""),
             Ev(d, "redo", "17:30", "18:30", f"Redo the tasks lost in mock {n} from blank", ""),
-            Ev(d, "buffer", "18:30", "19:00", "Buffer + progress report", BUFFER_DESC),
+            Ev(d, "buffer", "18:30", "19:00",
+               "Buffer + progress report" + (" + open next mock chat" if next_mock else ""),
+               BUFFER_DESC + (" Open the next mock chat and get the files (do not open them)." if next_mock else "")),
         ]
     return evs
 
@@ -116,7 +122,8 @@ def mock(d: date, n: int, weekend_day: bool, sunday: bool = False) -> list[Ev]:
 # ---------------------------------------------------------------------------
 P1 = "Material: Part 1 repo isabelhovdahl/TECH2"
 P2 = "Material: Part 2 repo richardfoltyn/TECH2-H26"
-PS = "Goal: material read + problem set done by block end."
+PS = ("Goal by block end: 'how Python reads it' section understood, sparring done (explain it, get tested on "
+      "edge cases), problem set (5-7 tasks) done.")
 
 
 def build() -> list[Ev]:
@@ -222,27 +229,16 @@ def build() -> list[Ev]:
                    "Cheat sheet only. Goal: every exercise solved without looking at solutions."),
                   "Part 2 mini-mock (90 min)")
     day[6] = Ev(d, "test", "16:30", "18:00", "Daily test – Part 2 mini-mock (90 min)", TEST_DESC)
-    day[7] = Ev(d, "review", "18:00", "19:00", "Mini-mock review + mistake log + progress report", REVIEW_DESC)
+    day[7] = Ev(d, "review", "18:00", "19:00", "Mini-mock review + report + open mock 1 chat",
+                REVIEW_DESC + " Then progress report, compendium file, and open the mock 1 chat (get the files, "
+                "do not open them).")
     E += day[:8]
 
-    # D10 Fri 11.12 – reserve / repair
-    E += weekday(date(2026, 12, 11),
-                 ("Repair 1: top item in the mistake log", "Reserve day: content set from progress so far."),
-                 ("Repair 2: second item in the mistake log", "Reserve day: content set from progress so far."),
-                 ("Repair 3: mixed workshop-style tasks", "Reserve day: content set from progress so far."),
-                 "mixed Part 1 + Part 2")
-
-    # D11 Sat 12.12 – mock 1
-    E += mock(date(2026, 12, 12), 1, weekend_day=True)
-
-    # D12 Sun 13.12 – repair from mock 1
-    E += weekend(date(2026, 12, 13),
-                 ("Repair from mock 1: topic A", "Set from the mock 1 review."),
-                 ("Repair from mock 1: topic B", "Set from the mock 1 review."),
-                 "mock 1 weak spots", sunday=True)
-
-    # D13 Mon 14.12 – mock 2
-    E += mock(date(2026, 12, 14), 2, weekend_day=False)
+    # D10-D13: four mock exams (option A, agreed 1.12). Repair happens in the afternoons.
+    E += mock(date(2026, 12, 11), 1, weekend_day=False)
+    E += mock(date(2026, 12, 12), 2, weekend_day=True)
+    E += mock(date(2026, 12, 13), 3, weekend_day=True, sunday=True)
+    E += mock(date(2026, 12, 14), 4, weekend_day=False, next_mock=False)
 
     # D14 Tue 15.12 – light day
     d = date(2026, 12, 15)

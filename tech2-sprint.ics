@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:20261202-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261202T064500
 DTEND;TZID=Europe/Oslo:20261202T073000
 TRANSP:OPAQUE
@@ -41,32 +41,34 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261202-b1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261202T073000
 DTEND;TZID=Europe/Oslo:20261202T091500
 TRANSP:OPAQUE
 SUMMARY:Core Python 1: types\, variables\, conversion\, f-strings
 DESCRIPTION:Material: Part 1 repo isabelhovdahl/TECH2 – lecture 01 python
-  basics\, workshop week02. Goal: material read + problem set done by block
-  end.
+  basics\, workshop week02. Goal by block end: 'how Python reads it' sectio
+ n understood\, sparring done (explain it\, get tested on edge cases)\, pro
+ blem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261202-b2@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261202T091500
 DTEND;TZID=Europe/Oslo:20261202T113000
 TRANSP:OPAQUE
 SUMMARY:Core Python 2: strings + string methods\, lists\, indexing/slicing\
  , help()/dir()
 DESCRIPTION:Material: Part 1 repo isabelhovdahl/TECH2 – lecture 01/03. 20
-  min on help() and dir(). Goal: material read + problem set done by block 
- end.
+  min on help() and dir(). Goal by block end: 'how Python reads it' section
+  understood\, sparring done (explain it\, get tested on edge cases)\, prob
+ lem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261202-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261202T113000
 DTEND;TZID=Europe/Oslo:20261202T120000
 TRANSP:OPAQUE
@@ -75,18 +77,20 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261202-b3@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261202T120000
 DTEND;TZID=Europe/Oslo:20261202T133000
 TRANSP:OPAQUE
 SUMMARY:Core Python 3: dictionaries\, tuples\, in
 DESCRIPTION:Material: Part 1 repo isabelhovdahl/TECH2 – lectures 02-03\, 
- workshops week03-04. Goal: material read + problem set done by block end.
+ workshops week03-04. Goal by block end: 'how Python reads it' section unde
+ rstood\, sparring done (explain it\, get tested on edge cases)\, problem s
+ et (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261202-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261202T133000
 DTEND;TZID=Europe/Oslo:20261202T163000
 TRANSP:OPAQUE
@@ -95,19 +99,19 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261202-test@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261202T163000
 DTEND;TZID=Europe/Oslo:20261202T173000
 TRANSP:OPAQUE
 SUMMARY:Daily test – core Python: types\, strings\, lists\, dicts
 DESCRIPTION:Timed\, closed book: cheat sheet only\, no notes\, no AI. Start
-  on time. From day 4: always 1-2 core Python tasks + 1 item from the mista
- ke log.
+  on time. Includes 1-2 explain-why / predict-the-output questions. From da
+ y 4: always 1-2 core Python tasks + 1 item from the mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261202-review@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261202T173000
 DTEND;TZID=Europe/Oslo:20261202T183000
 TRANSP:OPAQUE
@@ -119,19 +123,19 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261202-buffer@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261202T183000
 DTEND;TZID=Europe/Oslo:20261202T190000
 TRANSP:OPAQUE
 SUMMARY:Buffer + progress report
-DESCRIPTION:Finish what the blocks did not. Then write the progress report 
- (format in the state file) and paste it into the planner chat -> tomorrow'
- s plan + next work-chat prompt.
+DESCRIPTION:Finish what the blocks did not. Then: progress report (paste in
+ to the planner chat -> tomorrow's plan + next prompt) and the compendium f
+ ile TECH2-compendium-DNN.md (upload it to the project).
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261203T064500
 DTEND;TZID=Europe/Oslo:20261203T070000
 TRANSP:OPAQUE
@@ -143,29 +147,33 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-b1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261203T070000
 DTEND;TZID=Europe/Oslo:20261203T091500
 TRANSP:OPAQUE
 SUMMARY:Decisions: if/elif/else\, comparisons\, and/or/not
 DESCRIPTION:Material: Part 1 repo isabelhovdahl/TECH2 – lecture 02\, work
- shop week03. Goal: material read + problem set done by block end.
+ shop week03. Goal by block end: 'how Python reads it' section understood\,
+  sparring done (explain it\, get tested on edge cases)\, problem set (5-7 
+ tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-b2@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261203T091500
 DTEND;TZID=Europe/Oslo:20261203T113000
 TRANSP:OPAQUE
 SUMMARY:Loops: for\, range\, while\, break\, accumulating
 DESCRIPTION:Material: Part 1 repo isabelhovdahl/TECH2 – lecture 03\, work
- shop week04. Goal: material read + problem set done by block end.
+ shop week04. Goal by block end: 'how Python reads it' section understood\,
+  sparring done (explain it\, get tested on edge cases)\, problem set (5-7 
+ tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261203T113000
 DTEND;TZID=Europe/Oslo:20261203T120000
 TRANSP:OPAQUE
@@ -174,18 +182,20 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-b3@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261203T120000
 DTEND;TZID=Europe/Oslo:20261203T133000
 TRANSP:OPAQUE
 SUMMARY:Loops over lists and dicts + list comprehensions
 DESCRIPTION:Material: Part 1 repo isabelhovdahl/TECH2 – lecture 03\, work
- shop week04. Goal: material read + problem set done by block end.
+ shop week04. Goal by block end: 'how Python reads it' section understood\,
+  sparring done (explain it\, get tested on edge cases)\, problem set (5-7 
+ tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261203T133000
 DTEND;TZID=Europe/Oslo:20261203T163000
 TRANSP:OPAQUE
@@ -194,19 +204,19 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-test@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261203T163000
 DTEND;TZID=Europe/Oslo:20261203T173000
 TRANSP:OPAQUE
 SUMMARY:Daily test – decisions + loops
 DESCRIPTION:Timed\, closed book: cheat sheet only\, no notes\, no AI. Start
-  on time. From day 4: always 1-2 core Python tasks + 1 item from the mista
- ke log.
+  on time. Includes 1-2 explain-why / predict-the-output questions. From da
+ y 4: always 1-2 core Python tasks + 1 item from the mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-review@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261203T173000
 DTEND;TZID=Europe/Oslo:20261203T183000
 TRANSP:OPAQUE
@@ -218,19 +228,19 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-buffer@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261203T183000
 DTEND;TZID=Europe/Oslo:20261203T190000
 TRANSP:OPAQUE
 SUMMARY:Buffer + progress report
-DESCRIPTION:Finish what the blocks did not. Then write the progress report 
- (format in the state file) and paste it into the planner chat -> tomorrow'
- s plan + next work-chat prompt.
+DESCRIPTION:Finish what the blocks did not. Then: progress report (paste in
+ to the planner chat -> tomorrow's plan + next prompt) and the compendium f
+ ile TECH2-compendium-DNN.md (upload it to the project).
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261204T064500
 DTEND;TZID=Europe/Oslo:20261204T070000
 TRANSP:OPAQUE
@@ -242,29 +252,33 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-b1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261204T070000
 DTEND;TZID=Europe/Oslo:20261204T091500
 TRANSP:OPAQUE
 SUMMARY:Functions: def\, parameters\, defaults\, return vs print\, scope
 DESCRIPTION:Material: Part 1 repo isabelhovdahl/TECH2 – lecture 04\, work
- shop week05. Goal: material read + problem set done by block end.
+ shop week05. Goal by block end: 'how Python reads it' section understood\,
+  sparring done (explain it\, get tested on edge cases)\, problem set (5-7 
+ tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-b2@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261204T091500
 DTEND;TZID=Europe/Oslo:20261204T113000
 TRANSP:OPAQUE
 SUMMARY:Modules + imports (math\, random)\, try/except
 DESCRIPTION:Material: Part 1 repo isabelhovdahl/TECH2 – lectures 04-05\, 
- workshops week05-06. Goal: material read + problem set done by block end.
+ workshops week05-06. Goal by block end: 'how Python reads it' section unde
+ rstood\, sparring done (explain it\, get tested on edge cases)\, problem s
+ et (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261204T113000
 DTEND;TZID=Europe/Oslo:20261204T120000
 TRANSP:OPAQUE
@@ -273,7 +287,7 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-b3@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261204T120000
 DTEND;TZID=Europe/Oslo:20261204T133000
 TRANSP:OPAQUE
@@ -284,7 +298,7 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261204T133000
 DTEND;TZID=Europe/Oslo:20261204T163000
 TRANSP:OPAQUE
@@ -293,19 +307,19 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-test@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261204T163000
 DTEND;TZID=Europe/Oslo:20261204T173000
 TRANSP:OPAQUE
 SUMMARY:Daily test – Part 1 mini-mock
 DESCRIPTION:Timed\, closed book: cheat sheet only\, no notes\, no AI. Start
-  on time. From day 4: always 1-2 core Python tasks + 1 item from the mista
- ke log.
+  on time. Includes 1-2 explain-why / predict-the-output questions. From da
+ y 4: always 1-2 core Python tasks + 1 item from the mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-review@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261204T173000
 DTEND;TZID=Europe/Oslo:20261204T183000
 TRANSP:OPAQUE
@@ -317,19 +331,19 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-buffer@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261204T183000
 DTEND;TZID=Europe/Oslo:20261204T190000
 TRANSP:OPAQUE
 SUMMARY:Buffer + progress report
-DESCRIPTION:Finish what the blocks did not. Then write the progress report 
- (format in the state file) and paste it into the planner chat -> tomorrow'
- s plan + next work-chat prompt.
+DESCRIPTION:Finish what the blocks did not. Then: progress report (paste in
+ to the planner chat -> tomorrow's plan + next prompt) and the compendium f
+ ile TECH2-compendium-DNN.md (upload it to the project).
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261205-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261205T064500
 DTEND;TZID=Europe/Oslo:20261205T070000
 TRANSP:OPAQUE
@@ -341,43 +355,45 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261205-b1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261205T070000
 DTEND;TZID=Europe/Oslo:20261205T090000
 TRANSP:OPAQUE
 SUMMARY:NumPy 1: arrays (array\, arange\, linspace)\, shape\, reshape\, ind
  exing/slicing
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – week 40. Goal
- : material read + problem set done by block end.
+  by block end: 'how Python reads it' section understood\, sparring done (e
+ xplain it\, get tested on edge cases)\, problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261205-b2@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261205T090000
 DTEND;TZID=Europe/Oslo:20261205T103000
 TRANSP:OPAQUE
 SUMMARY:NumPy 2: vectorised operations\, boolean masks\, where\, sum/mean/a
  rgmax\, axis
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – week 40. Goal
- : material read + problem set done by block end.
+  by block end: 'how Python reads it' section understood\, sparring done (e
+ xplain it\, get tested on edge cases)\, problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261205-test@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261205T103000
 DTEND;TZID=Europe/Oslo:20261205T113000
 TRANSP:OPAQUE
 SUMMARY:Daily test – NumPy + core Python
 DESCRIPTION:Timed\, closed book: cheat sheet only\, no notes\, no AI. Start
-  on time. From day 4: always 1-2 core Python tasks + 1 item from the mista
- ke log.
+  on time. Includes 1-2 explain-why / predict-the-output questions. From da
+ y 4: always 1-2 core Python tasks + 1 item from the mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261205-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261205T113000
 DTEND;TZID=Europe/Oslo:20261205T120000
 TRANSP:OPAQUE
@@ -386,7 +402,7 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261205-review@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261205T120000
 DTEND;TZID=Europe/Oslo:20261205T130000
 TRANSP:OPAQUE
@@ -398,19 +414,19 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261205-buffer@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261205T130000
 DTEND;TZID=Europe/Oslo:20261205T133000
 TRANSP:OPAQUE
 SUMMARY:Buffer + progress report
-DESCRIPTION:Finish what the blocks did not. Then write the progress report 
- (format in the state file) and paste it into the planner chat -> tomorrow'
- s plan + next work-chat prompt.
+DESCRIPTION:Finish what the blocks did not. Then: progress report (paste in
+ to the planner chat -> tomorrow's plan + next prompt) and the compendium f
+ ile TECH2-compendium-DNN.md (upload it to the project).
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261205-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261205T133000
 DTEND;TZID=Europe/Oslo:20261205T163000
 TRANSP:OPAQUE
@@ -419,7 +435,7 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261205-recap@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261205T163000
 DTEND;TZID=Europe/Oslo:20261205T170000
 TRANSP:OPAQUE
@@ -430,7 +446,7 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261206-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261206T064500
 DTEND;TZID=Europe/Oslo:20261206T070000
 TRANSP:OPAQUE
@@ -442,43 +458,45 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261206-b1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261206T070000
 DTEND;TZID=Europe/Oslo:20261206T090000
 TRANSP:OPAQUE
 SUMMARY:pandas 1: read_csv (sep\, usecols)\, Series/DataFrame\, head/info/d
  escribe\, columns\, loc/iloc
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – week 41. Goal
- : material read + problem set done by block end.
+  by block end: 'how Python reads it' section understood\, sparring done (e
+ xplain it\, get tested on edge cases)\, problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261206-b2@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261206T090000
 DTEND;TZID=Europe/Oslo:20261206T103000
 TRANSP:OPAQUE
 SUMMARY:pandas 2: boolean filtering\, isin\, new columns\, sort_values\, va
  lue_counts\, missing values
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – week 41. Goal
- : material read + problem set done by block end.
+  by block end: 'how Python reads it' section understood\, sparring done (e
+ xplain it\, get tested on edge cases)\, problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261206-test@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261206T103000
 DTEND;TZID=Europe/Oslo:20261206T113000
 TRANSP:OPAQUE
 SUMMARY:Daily test – pandas basics + core Python
 DESCRIPTION:Timed\, closed book: cheat sheet only\, no notes\, no AI. Start
-  on time. From day 4: always 1-2 core Python tasks + 1 item from the mista
- ke log.
+  on time. Includes 1-2 explain-why / predict-the-output questions. From da
+ y 4: always 1-2 core Python tasks + 1 item from the mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261206-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261206T113000
 DTEND;TZID=Europe/Oslo:20261206T120000
 TRANSP:OPAQUE
@@ -487,7 +505,7 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261206-review@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261206T120000
 DTEND;TZID=Europe/Oslo:20261206T130000
 TRANSP:OPAQUE
@@ -499,19 +517,19 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261206-buffer@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261206T130000
 DTEND;TZID=Europe/Oslo:20261206T133000
 TRANSP:OPAQUE
 SUMMARY:Buffer + progress report
-DESCRIPTION:Finish what the blocks did not. Then write the progress report 
- (format in the state file) and paste it into the planner chat -> tomorrow'
- s plan + next work-chat prompt.
+DESCRIPTION:Finish what the blocks did not. Then: progress report (paste in
+ to the planner chat -> tomorrow's plan + next prompt) and the compendium f
+ ile TECH2-compendium-DNN.md (upload it to the project).
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261206-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261206T133000
 DTEND;TZID=Europe/Oslo:20261206T163000
 TRANSP:OPAQUE
@@ -520,7 +538,7 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261206-recap@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261206T163000
 DTEND;TZID=Europe/Oslo:20261206T170000
 TRANSP:OPAQUE
@@ -531,7 +549,7 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261206-clean@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261206T180000
 DTEND;TZID=Europe/Oslo:20261206T190000
 TRANSP:OPAQUE
@@ -540,7 +558,7 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261207-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261207T064500
 DTEND;TZID=Europe/Oslo:20261207T070000
 TRANSP:OPAQUE
@@ -552,31 +570,33 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261207-b1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261207T070000
 DTEND;TZID=Europe/Oslo:20261207T091500
 TRANSP:OPAQUE
 SUMMARY:pandas 3: .str methods\, astype\, rename/drop\, set_index/reset_ind
  ex
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – weeks 41-42. 
- Goal: material read + problem set done by block end.
+ Goal by block end: 'how Python reads it' section understood\, sparring don
+ e (explain it\, get tested on edge cases)\, problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261207-b2@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261207T091500
 DTEND;TZID=Europe/Oslo:20261207T113000
 TRANSP:OPAQUE
 SUMMARY:Plotting 1: matplotlib plot\, fig/ax with subplots\, title/labels/l
  egend
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – week 42. Goal
- : material read + problem set done by block end.
+  by block end: 'how Python reads it' section understood\, sparring done (e
+ xplain it\, get tested on edge cases)\, problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261207-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261207T113000
 DTEND;TZID=Europe/Oslo:20261207T120000
 TRANSP:OPAQUE
@@ -585,19 +605,20 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261207-b3@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261207T120000
 DTEND;TZID=Europe/Oslo:20261207T133000
 TRANSP:OPAQUE
 SUMMARY:Plotting 2: bar/barh/scatter/hist\, DataFrame.plot\, panels with sh
  ared axes
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – week 42. Goal
- : material read + problem set done by block end.
+  by block end: 'how Python reads it' section understood\, sparring done (e
+ xplain it\, get tested on edge cases)\, problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261207-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261207T133000
 DTEND;TZID=Europe/Oslo:20261207T163000
 TRANSP:OPAQUE
@@ -606,19 +627,19 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261207-test@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261207T163000
 DTEND;TZID=Europe/Oslo:20261207T173000
 TRANSP:OPAQUE
 SUMMARY:Daily test – pandas + plotting
 DESCRIPTION:Timed\, closed book: cheat sheet only\, no notes\, no AI. Start
-  on time. From day 4: always 1-2 core Python tasks + 1 item from the mista
- ke log.
+  on time. Includes 1-2 explain-why / predict-the-output questions. From da
+ y 4: always 1-2 core Python tasks + 1 item from the mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261207-review@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261207T173000
 DTEND;TZID=Europe/Oslo:20261207T183000
 TRANSP:OPAQUE
@@ -630,19 +651,19 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261207-buffer@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261207T183000
 DTEND;TZID=Europe/Oslo:20261207T190000
 TRANSP:OPAQUE
 SUMMARY:Buffer + progress report
-DESCRIPTION:Finish what the blocks did not. Then write the progress report 
- (format in the state file) and paste it into the planner chat -> tomorrow'
- s plan + next work-chat prompt.
+DESCRIPTION:Finish what the blocks did not. Then: progress report (paste in
+ to the planner chat -> tomorrow's plan + next prompt) and the compendium f
+ ile TECH2-compendium-DNN.md (upload it to the project).
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261208-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261208T064500
 DTEND;TZID=Europe/Oslo:20261208T070000
 TRANSP:OPAQUE
@@ -654,29 +675,31 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261208-b1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261208T070000
 DTEND;TZID=Europe/Oslo:20261208T091500
 TRANSP:OPAQUE
 SUMMARY:Groupby 1: groupby + size/count/sum/mean\, several keys
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – week 43. Goal
- : material read + problem set done by block end.
+  by block end: 'how Python reads it' section understood\, sparring done (e
+ xplain it\, get tested on edge cases)\, problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261208-b2@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261208T091500
 DTEND;TZID=Europe/Oslo:20261208T113000
 TRANSP:OPAQUE
 SUMMARY:Groupby 2: agg\, unstack/pivot\, crosstab\, transform
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – week 43. Goal
- : material read + problem set done by block end.
+  by block end: 'how Python reads it' section understood\, sparring done (e
+ xplain it\, get tested on edge cases)\, problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261208-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261208T113000
 DTEND;TZID=Europe/Oslo:20261208T120000
 TRANSP:OPAQUE
@@ -685,19 +708,20 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261208-b3@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261208T120000
 DTEND;TZID=Europe/Oslo:20261208T133000
 TRANSP:OPAQUE
 SUMMARY:Groupby 3: shares in percent\, periods\, top-n per group
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – week 43 + hom
- e exam tasks 2-4 (scaled down). Goal: material read + problem set done by 
- block end.
+ e exam tasks 2-4 (scaled down). Goal by block end: 'how Python reads it' s
+ ection understood\, sparring done (explain it\, get tested on edge cases)\
+ , problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261208-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261208T133000
 DTEND;TZID=Europe/Oslo:20261208T163000
 TRANSP:OPAQUE
@@ -706,19 +730,19 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261208-test@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261208T163000
 DTEND;TZID=Europe/Oslo:20261208T173000
 TRANSP:OPAQUE
 SUMMARY:Daily test – grouping + aggregation
 DESCRIPTION:Timed\, closed book: cheat sheet only\, no notes\, no AI. Start
-  on time. From day 4: always 1-2 core Python tasks + 1 item from the mista
- ke log.
+  on time. Includes 1-2 explain-why / predict-the-output questions. From da
+ y 4: always 1-2 core Python tasks + 1 item from the mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261208-review@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261208T173000
 DTEND;TZID=Europe/Oslo:20261208T183000
 TRANSP:OPAQUE
@@ -730,19 +754,19 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261208-buffer@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261208T183000
 DTEND;TZID=Europe/Oslo:20261208T190000
 TRANSP:OPAQUE
 SUMMARY:Buffer + progress report
-DESCRIPTION:Finish what the blocks did not. Then write the progress report 
- (format in the state file) and paste it into the planner chat -> tomorrow'
- s plan + next work-chat prompt.
+DESCRIPTION:Finish what the blocks did not. Then: progress report (paste in
+ to the planner chat -> tomorrow's plan + next prompt) and the compendium f
+ ile TECH2-compendium-DNN.md (upload it to the project).
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261209T064500
 DTEND;TZID=Europe/Oslo:20261209T070000
 TRANSP:OPAQUE
@@ -754,18 +778,19 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-b1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261209T070000
 DTEND;TZID=Europe/Oslo:20261209T083000
 TRANSP:OPAQUE
 SUMMARY:Concatenating: concat (axis\, ignore_index\, keys)
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – week 44. Goal
- : material read + problem set done by block end.
+  by block end: 'how Python reads it' section understood\, sparring done (e
+ xplain it\, get tested on edge cases)\, problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-budprep@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261209T083000
 DTEND;TZID=Europe/Oslo:20261209T090000
 TRANSP:OPAQUE
@@ -774,7 +799,7 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-bud1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261209T090000
 DTEND;TZID=Europe/Oslo:20261209T120000
 TRANSP:OPAQUE
@@ -783,7 +808,7 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261209T120000
 DTEND;TZID=Europe/Oslo:20261209T123000
 TRANSP:OPAQUE
@@ -792,18 +817,19 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-b2@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261209T123000
 DTEND;TZID=Europe/Oslo:20261209T133000
 TRANSP:OPAQUE
 SUMMARY:Merging: merge (how\, on\, left_on/right_on)\, join
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – week 44. Goal
- : material read + problem set done by block end.
+  by block end: 'how Python reads it' section understood\, sparring done (e
+ xplain it\, get tested on edge cases)\, problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261209T133000
 DTEND;TZID=Europe/Oslo:20261209T163000
 TRANSP:OPAQUE
@@ -812,19 +838,19 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-test@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261209T163000
 DTEND;TZID=Europe/Oslo:20261209T173000
 TRANSP:OPAQUE
 SUMMARY:Daily test – concat + merge + groupby
 DESCRIPTION:Timed\, closed book: cheat sheet only\, no notes\, no AI. Start
-  on time. From day 4: always 1-2 core Python tasks + 1 item from the mista
- ke log.
+  on time. Includes 1-2 explain-why / predict-the-output questions. From da
+ y 4: always 1-2 core Python tasks + 1 item from the mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-review@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261209T173000
 DTEND;TZID=Europe/Oslo:20261209T183000
 TRANSP:OPAQUE
@@ -836,19 +862,19 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-buffer@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261209T183000
 DTEND;TZID=Europe/Oslo:20261209T190000
 TRANSP:OPAQUE
 SUMMARY:Buffer: merge practice + progress report
-DESCRIPTION:Finish what the blocks did not. Then write the progress report 
- (format in the state file) and paste it into the planner chat -> tomorrow'
- s plan + next work-chat prompt.
+DESCRIPTION:Finish what the blocks did not. Then: progress report (paste in
+ to the planner chat -> tomorrow's plan + next prompt) and the compendium f
+ ile TECH2-compendium-DNN.md (upload it to the project).
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261210T064500
 DTEND;TZID=Europe/Oslo:20261210T070000
 TRANSP:OPAQUE
@@ -860,30 +886,33 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-b1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261210T070000
 DTEND;TZID=Europe/Oslo:20261210T091500
 TRANSP:OPAQUE
 SUMMARY:Pipeline: read -> clean -> merge -> groupby -> plot (workshop style
  )
 DESCRIPTION:Material: Part 2 repo richardfoltyn/TECH2-H26 – weeks 41-44. 
- Goal: material read + problem set done by block end.
+ Goal by block end: 'how Python reads it' section understood\, sparring don
+ e (explain it\, get tested on edge cases)\, problem set (5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-b2@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261210T091500
 DTEND;TZID=Europe/Oslo:20261210T113000
 TRANSP:OPAQUE
 SUMMARY:Functions around pandas steps (home exam task 5 style)
 DESCRIPTION:Write functions with parameters (category\, period\, n) that re
- turn DataFrames. Goal: material read + problem set done by block end.
+ turn DataFrames. Goal by block end: 'how Python reads it' section understo
+ od\, sparring done (explain it\, get tested on edge cases)\, problem set (
+ 5-7 tasks) done.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261210T113000
 DTEND;TZID=Europe/Oslo:20261210T120000
 TRANSP:OPAQUE
@@ -892,7 +921,7 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-b3@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261210T120000
 DTEND;TZID=Europe/Oslo:20261210T133000
 TRANSP:OPAQUE
@@ -903,7 +932,7 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261210T133000
 DTEND;TZID=Europe/Oslo:20261210T163000
 TRANSP:OPAQUE
@@ -912,63 +941,65 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-test@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261210T163000
 DTEND;TZID=Europe/Oslo:20261210T180000
 TRANSP:OPAQUE
 SUMMARY:Daily test – Part 2 mini-mock (90 min)
 DESCRIPTION:Timed\, closed book: cheat sheet only\, no notes\, no AI. Start
-  on time. From day 4: always 1-2 core Python tasks + 1 item from the mista
- ke log.
+  on time. Includes 1-2 explain-why / predict-the-output questions. From da
+ y 4: always 1-2 core Python tasks + 1 item from the mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-review@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261210T180000
 DTEND;TZID=Europe/Oslo:20261210T190000
 TRANSP:OPAQUE
-SUMMARY:Mini-mock review + mistake log + progress report
+SUMMARY:Mini-mock review + report + open mock 1 chat
 DESCRIPTION:Mark against the marking criteria in the state file. Every mist
  ake -> one line in the mistake log (what\, why\, correct pattern). Redo ev
- ery task that lost points.
+ ery task that lost points. Then progress report\, compendium file\, and op
+ en the mock 1 chat (get the files\, do not open them).
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261211-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261211T064500
 DTEND;TZID=Europe/Oslo:20261211T070000
 TRANSP:OPAQUE
-SUMMARY:Warm-up: recall
-DESCRIPTION:15 min. Write yesterday's key syntax from memory on a blank pag
- e\, then check against the cheat sheet. Then 3-4 quick questions on earlie
- r days' topics (from the work chat).
+SUMMARY:Set up mock: files\, cheat sheet\, phone away
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
-UID:20261211-b1@tech2-sprint
-DTSTAMP:20261201T151808Z
+UID:20261211-mock@tech2-sprint
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261211T070000
-DTEND;TZID=Europe/Oslo:20261211T091500
+DTEND;TZID=Europe/Oslo:20261211T100000
 TRANSP:OPAQUE
-SUMMARY:Repair 1: top item in the mistake log
-DESCRIPTION:Reserve day: content set from progress so far.
+SUMMARY:MOCK EXAM 1 (3 h)
+DESCRIPTION:Mock exam 1: 3 hours\, exam conditions as in Schoolyear: VS Cod
+ e + Jupyter\, cheat sheet only\, no notes\, no internet\, no AI. Phone awa
+ y. Files come from the mock chat opened the evening before\; do not open t
+ hem before 07:00. Move to the real exam clock time once it is known.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
-UID:20261211-b2@tech2-sprint
-DTSTAMP:20261201T151808Z
-DTSTART;TZID=Europe/Oslo:20261211T091500
+UID:20261211-mockreview@tech2-sprint
+DTSTAMP:20261201T191951Z
+DTSTART;TZID=Europe/Oslo:20261211T100000
 DTEND;TZID=Europe/Oslo:20261211T113000
 TRANSP:OPAQUE
-SUMMARY:Repair 2: second item in the mistake log
-DESCRIPTION:Reserve day: content set from progress so far.
+SUMMARY:Mock 1: marking + review
+DESCRIPTION:Mark strictly (criteria in the state file). Every lost point ->
+  mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261211-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261211T113000
 DTEND;TZID=Europe/Oslo:20261211T120000
 TRANSP:OPAQUE
@@ -976,18 +1007,19 @@ SUMMARY:Lunch
 CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
-UID:20261211-b3@tech2-sprint
-DTSTAMP:20261201T151808Z
+UID:20261211-repair1@tech2-sprint
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261211T120000
 DTEND;TZID=Europe/Oslo:20261211T133000
 TRANSP:OPAQUE
-SUMMARY:Repair 3: mixed workshop-style tasks
-DESCRIPTION:Reserve day: content set from progress so far.
+SUMMARY:Repair from mock 1: worst topic
+DESCRIPTION:Targeted material + problem set on the weakest topic from the m
+ ock.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261211-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261211T133000
 DTEND;TZID=Europe/Oslo:20261211T163000
 TRANSP:OPAQUE
@@ -995,44 +1027,39 @@ SUMMARY:Workout\, run\, dinner
 CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
-UID:20261211-test@tech2-sprint
-DTSTAMP:20261201T151808Z
+UID:20261211-repair2@tech2-sprint
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261211T163000
 DTEND;TZID=Europe/Oslo:20261211T173000
 TRANSP:OPAQUE
-SUMMARY:Daily test – mixed Part 1 + Part 2
-DESCRIPTION:Timed\, closed book: cheat sheet only\, no notes\, no AI. Start
-  on time. From day 4: always 1-2 core Python tasks + 1 item from the mista
- ke log.
+SUMMARY:Repair from mock 1: second topic
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
-UID:20261211-review@tech2-sprint
-DTSTAMP:20261201T151808Z
+UID:20261211-redo@tech2-sprint
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261211T173000
 DTEND;TZID=Europe/Oslo:20261211T183000
 TRANSP:OPAQUE
-SUMMARY:Test review + mistake log
-DESCRIPTION:Mark against the marking criteria in the state file. Every mist
- ake -> one line in the mistake log (what\, why\, correct pattern). Redo ev
- ery task that lost points.
+SUMMARY:Redo the tasks lost in mock 1 from blank
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261211-buffer@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261211T183000
 DTEND;TZID=Europe/Oslo:20261211T190000
 TRANSP:OPAQUE
-SUMMARY:Buffer + progress report
-DESCRIPTION:Finish what the blocks did not. Then write the progress report 
- (format in the state file) and paste it into the planner chat -> tomorrow'
- s plan + next work-chat prompt.
+SUMMARY:Buffer + progress report + open next mock chat
+DESCRIPTION:Finish what the blocks did not. Then: progress report (paste in
+ to the planner chat -> tomorrow's plan + next prompt) and the compendium f
+ ile TECH2-compendium-DNN.md (upload it to the project). Open the next mock
+  chat and get the files (do not open them).
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261212-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261212T064500
 DTEND;TZID=Europe/Oslo:20261212T070000
 TRANSP:OPAQUE
@@ -1041,30 +1068,31 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261212-mock@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261212T070000
 DTEND;TZID=Europe/Oslo:20261212T100000
 TRANSP:OPAQUE
-SUMMARY:MOCK EXAM 1 (3 h)
-DESCRIPTION:Mock exam 1: 3 hours\, exam conditions as in Schoolyear: VS Cod
+SUMMARY:MOCK EXAM 2 (3 h)
+DESCRIPTION:Mock exam 2: 3 hours\, exam conditions as in Schoolyear: VS Cod
  e + Jupyter\, cheat sheet only\, no notes\, no internet\, no AI. Phone awa
- y. Move to the real exam clock time once it is known.
+ y. Files come from the mock chat opened the evening before\; do not open t
+ hem before 07:00. Move to the real exam clock time once it is known.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261212-mockreview@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261212T100000
 DTEND;TZID=Europe/Oslo:20261212T113000
 TRANSP:OPAQUE
-SUMMARY:Mock 1: marking + review
+SUMMARY:Mock 2: marking + review
 DESCRIPTION:Mark strictly (criteria in the state file). Every lost point ->
   mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261212-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261212T113000
 DTEND;TZID=Europe/Oslo:20261212T120000
 TRANSP:OPAQUE
@@ -1073,18 +1101,18 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261212-repair1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261212T120000
 DTEND;TZID=Europe/Oslo:20261212T133000
 TRANSP:OPAQUE
-SUMMARY:Repair from mock 1: worst topic
+SUMMARY:Repair from mock 2: worst topic
 DESCRIPTION:Targeted material + problem set on the weakest topic from the m
  ock.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261212-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261212T133000
 DTEND;TZID=Europe/Oslo:20261212T163000
 TRANSP:OPAQUE
@@ -1093,61 +1121,51 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261212-recap@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261212T163000
 DTEND;TZID=Europe/Oslo:20261212T170000
 TRANSP:OPAQUE
-SUMMARY:Recap + progress report
-DESCRIPTION:Progress report to the planner chat. Study day ends 17:00.
+SUMMARY:Recap + progress report + compendium
+DESCRIPTION:Progress report to the planner chat\, compendium file to the pr
+ oject\, open tomorrow's mock chat. Study day ends 17:00.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261213-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261213T064500
 DTEND;TZID=Europe/Oslo:20261213T070000
 TRANSP:OPAQUE
-SUMMARY:Warm-up: recall
-DESCRIPTION:15 min. Write yesterday's key syntax from memory on a blank pag
- e\, then check against the cheat sheet. Then 3-4 quick questions on earlie
- r days' topics (from the work chat).
+SUMMARY:Set up mock: files\, cheat sheet\, phone away
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
-UID:20261213-b1@tech2-sprint
-DTSTAMP:20261201T151808Z
+UID:20261213-mock@tech2-sprint
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261213T070000
-DTEND;TZID=Europe/Oslo:20261213T090000
+DTEND;TZID=Europe/Oslo:20261213T100000
 TRANSP:OPAQUE
-SUMMARY:Repair from mock 1: topic A
-DESCRIPTION:Set from the mock 1 review.
+SUMMARY:MOCK EXAM 3 (3 h)
+DESCRIPTION:Mock exam 3: 3 hours\, exam conditions as in Schoolyear: VS Cod
+ e + Jupyter\, cheat sheet only\, no notes\, no internet\, no AI. Phone awa
+ y. Files come from the mock chat opened the evening before\; do not open t
+ hem before 07:00. Move to the real exam clock time once it is known.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
-UID:20261213-b2@tech2-sprint
-DTSTAMP:20261201T151808Z
-DTSTART;TZID=Europe/Oslo:20261213T090000
-DTEND;TZID=Europe/Oslo:20261213T103000
-TRANSP:OPAQUE
-SUMMARY:Repair from mock 1: topic B
-DESCRIPTION:Set from the mock 1 review.
-CATEGORIES:TECH2
-END:VEVENT
-BEGIN:VEVENT
-UID:20261213-test@tech2-sprint
-DTSTAMP:20261201T151808Z
-DTSTART;TZID=Europe/Oslo:20261213T103000
+UID:20261213-mockreview@tech2-sprint
+DTSTAMP:20261201T191951Z
+DTSTART;TZID=Europe/Oslo:20261213T100000
 DTEND;TZID=Europe/Oslo:20261213T113000
 TRANSP:OPAQUE
-SUMMARY:Daily test – mock 1 weak spots
-DESCRIPTION:Timed\, closed book: cheat sheet only\, no notes\, no AI. Start
-  on time. From day 4: always 1-2 core Python tasks + 1 item from the mista
- ke log.
+SUMMARY:Mock 3: marking + review
+DESCRIPTION:Mark strictly (criteria in the state file). Every lost point ->
+  mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261213-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261213T113000
 DTEND;TZID=Europe/Oslo:20261213T120000
 TRANSP:OPAQUE
@@ -1155,32 +1173,19 @@ SUMMARY:Lunch
 CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
-UID:20261213-review@tech2-sprint
-DTSTAMP:20261201T151808Z
+UID:20261213-repair1@tech2-sprint
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261213T120000
-DTEND;TZID=Europe/Oslo:20261213T130000
-TRANSP:OPAQUE
-SUMMARY:Test review + mistake log
-DESCRIPTION:Mark against the marking criteria in the state file. Every mist
- ake -> one line in the mistake log (what\, why\, correct pattern). Redo ev
- ery task that lost points.
-CATEGORIES:TECH2
-END:VEVENT
-BEGIN:VEVENT
-UID:20261213-buffer@tech2-sprint
-DTSTAMP:20261201T151808Z
-DTSTART;TZID=Europe/Oslo:20261213T130000
 DTEND;TZID=Europe/Oslo:20261213T133000
 TRANSP:OPAQUE
-SUMMARY:Buffer + progress report
-DESCRIPTION:Finish what the blocks did not. Then write the progress report 
- (format in the state file) and paste it into the planner chat -> tomorrow'
- s plan + next work-chat prompt.
+SUMMARY:Repair from mock 3: worst topic
+DESCRIPTION:Targeted material + problem set on the weakest topic from the m
+ ock.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261213-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261213T133000
 DTEND;TZID=Europe/Oslo:20261213T163000
 TRANSP:OPAQUE
@@ -1189,18 +1194,18 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261213-recap@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261213T163000
 DTEND;TZID=Europe/Oslo:20261213T170000
 TRANSP:OPAQUE
-SUMMARY:Recap: mistake log + tomorrow's plan
-DESCRIPTION:Read through the mistake log once. Read tomorrow's plan. Study 
- day ends 17:00.
+SUMMARY:Recap + progress report + compendium
+DESCRIPTION:Progress report to the planner chat\, compendium file to the pr
+ oject\, open tomorrow's mock chat. Study day ends 17:00.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261213-clean@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261213T180000
 DTEND;TZID=Europe/Oslo:20261213T190000
 TRANSP:OPAQUE
@@ -1209,7 +1214,7 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261214-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261214T064500
 DTEND;TZID=Europe/Oslo:20261214T070000
 TRANSP:OPAQUE
@@ -1218,30 +1223,31 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261214-mock@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261214T070000
 DTEND;TZID=Europe/Oslo:20261214T100000
 TRANSP:OPAQUE
-SUMMARY:MOCK EXAM 2 (3 h)
-DESCRIPTION:Mock exam 2: 3 hours\, exam conditions as in Schoolyear: VS Cod
+SUMMARY:MOCK EXAM 4 (3 h)
+DESCRIPTION:Mock exam 4: 3 hours\, exam conditions as in Schoolyear: VS Cod
  e + Jupyter\, cheat sheet only\, no notes\, no internet\, no AI. Phone awa
- y. Move to the real exam clock time once it is known.
+ y. Files come from the mock chat opened the evening before\; do not open t
+ hem before 07:00. Move to the real exam clock time once it is known.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261214-mockreview@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261214T100000
 DTEND;TZID=Europe/Oslo:20261214T113000
 TRANSP:OPAQUE
-SUMMARY:Mock 2: marking + review
+SUMMARY:Mock 4: marking + review
 DESCRIPTION:Mark strictly (criteria in the state file). Every lost point ->
   mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261214-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261214T113000
 DTEND;TZID=Europe/Oslo:20261214T120000
 TRANSP:OPAQUE
@@ -1250,18 +1256,18 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261214-repair1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261214T120000
 DTEND;TZID=Europe/Oslo:20261214T133000
 TRANSP:OPAQUE
-SUMMARY:Repair from mock 2: worst topic
+SUMMARY:Repair from mock 4: worst topic
 DESCRIPTION:Targeted material + problem set on the weakest topic from the m
  ock.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261214-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261214T133000
 DTEND;TZID=Europe/Oslo:20261214T163000
 TRANSP:OPAQUE
@@ -1270,37 +1276,37 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261214-repair2@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261214T163000
 DTEND;TZID=Europe/Oslo:20261214T173000
 TRANSP:OPAQUE
-SUMMARY:Repair from mock 2: second topic
+SUMMARY:Repair from mock 4: second topic
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261214-redo@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261214T173000
 DTEND;TZID=Europe/Oslo:20261214T183000
 TRANSP:OPAQUE
-SUMMARY:Redo the tasks lost in mock 2 from blank
+SUMMARY:Redo the tasks lost in mock 4 from blank
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261214-buffer@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261214T183000
 DTEND;TZID=Europe/Oslo:20261214T190000
 TRANSP:OPAQUE
 SUMMARY:Buffer + progress report
-DESCRIPTION:Finish what the blocks did not. Then write the progress report 
- (format in the state file) and paste it into the planner chat -> tomorrow'
- s plan + next work-chat prompt.
+DESCRIPTION:Finish what the blocks did not. Then: progress report (paste in
+ to the planner chat -> tomorrow's plan + next prompt) and the compendium f
+ ile TECH2-compendium-DNN.md (upload it to the project).
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261215-warmup@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261215T064500
 DTEND;TZID=Europe/Oslo:20261215T070000
 TRANSP:OPAQUE
@@ -1312,7 +1318,7 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261215-b1@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261215T070000
 DTEND;TZID=Europe/Oslo:20261215T091500
 TRANSP:OPAQUE
@@ -1322,7 +1328,7 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261215-b2@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261215T091500
 DTEND;TZID=Europe/Oslo:20261215T113000
 TRANSP:OPAQUE
@@ -1332,7 +1338,7 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261215-lunch@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261215T113000
 DTEND;TZID=Europe/Oslo:20261215T120000
 TRANSP:OPAQUE
@@ -1341,7 +1347,7 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261215-b3@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261215T120000
 DTEND;TZID=Europe/Oslo:20261215T133000
 TRANSP:OPAQUE
@@ -1351,7 +1357,7 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261215-gym@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261215T133000
 DTEND;TZID=Europe/Oslo:20261215T163000
 TRANSP:OPAQUE
@@ -1360,19 +1366,19 @@ CATEGORIES:Fixed
 END:VEVENT
 BEGIN:VEVENT
 UID:20261215-test@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261215T163000
 DTEND;TZID=Europe/Oslo:20261215T171500
 TRANSP:OPAQUE
 SUMMARY:Short mixed test (45 min)
 DESCRIPTION:Timed\, closed book: cheat sheet only\, no notes\, no AI. Start
-  on time. From day 4: always 1-2 core Python tasks + 1 item from the mista
- ke log.
+  on time. Includes 1-2 explain-why / predict-the-output questions. From da
+ y 4: always 1-2 core Python tasks + 1 item from the mistake log.
 CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261215-review@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261215T171500
 DTEND;TZID=Europe/Oslo:20261215T181500
 TRANSP:OPAQUE
@@ -1381,7 +1387,7 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261215-examprep@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;TZID=Europe/Oslo:20261215T181500
 DTEND;TZID=Europe/Oslo:20261215T190000
 TRANSP:OPAQUE
@@ -1391,7 +1397,7 @@ CATEGORIES:TECH2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261216-exam@tech2-sprint
-DTSTAMP:20261201T151808Z
+DTSTAMP:20261201T191951Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 TRANSP:TRANSPARENT
