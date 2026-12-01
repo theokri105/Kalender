@@ -1,0 +1,375 @@
+"""TECH2 sprint 2.12.-16.12.2026 -> tech2-sprint.ics (Apple Calendar subscription feed).
+
+Run from the repo root:  python3 tech2/build_tech2.py
+Never edit tech2-sprint.ics by hand. The old build_calendar.py / plan.ics (Grindeplan H26) are retired
+and must not be run.
+
+Re-planning rules (agreed with Stig 1.12.2026):
+- Never rewrite a day that is over. Its blocks keep their content; missed blocks get status "not done".
+- Re-spread the remaining content from where Stig actually is.
+- UIDs are built from date + slot (not from time or title), so a block that changes title or time is
+  updated in place in Apple Calendar instead of duplicated. Do not rename slots on past days.
+- After every change: run, check the overlap report printed at the end, commit, push, and add a line to
+  CHANGELOG below and to the change log in the project file "TECH2 sprint – state".
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
+
+# ---------------------------------------------------------------------------
+# CHANGELOG (newest first)
+# 2026-12-01  First version: skeleton D1-D14, fixed events, exam 16.12 (time TBC).
+# ---------------------------------------------------------------------------
+
+EXAM_DAY = date(2026, 12, 16)
+EXAM_TIME = None          # e.g. ("09:00", "12:00") when known -> also move the mock blocks
+REPO_PLAN = "Project file: TECH2 sprint – state"
+
+
+@dataclass
+class Ev:
+    d: date
+    slot: str             # stable id within the day, used in the UID
+    start: str | None     # "HH:MM", None = all-day
+    end: str | None
+    title: str
+    desc: str = ""
+    kind: str = "TECH2"
+    status: str = ""      # "", "done", "not done"
+
+
+# ---------------------------------------------------------------------------
+# Day frames
+# ---------------------------------------------------------------------------
+WARMUP_DESC = ("15 min. Write yesterday's key syntax from memory on a blank page, then check against the "
+               "cheat sheet. Then 3-4 quick questions on earlier days' topics (from the work chat).")
+TEST_DESC = ("Timed, closed book: cheat sheet only, no notes, no AI. Start on time. "
+             "From day 4: always 1-2 core Python tasks + 1 item from the mistake log.")
+REVIEW_DESC = ("Mark against the marking criteria in the state file. Every mistake -> one line in the mistake "
+               "log (what, why, correct pattern). Redo every task that lost points.")
+BUFFER_DESC = ("Finish what the blocks did not. Then write the progress report (format in the state file) "
+               "and paste it into the planner chat -> tomorrow's plan + next work-chat prompt.")
+
+
+def weekday(d: date, b1: tuple, b2: tuple, b3: tuple, test: str, warmup: str = "Warm-up: recall") -> list[Ev]:
+    return [
+        Ev(d, "warmup", "06:45", "07:00", warmup, WARMUP_DESC),
+        Ev(d, "b1", "07:00", "09:15", b1[0], b1[1]),
+        Ev(d, "b2", "09:15", "11:30", b2[0], b2[1]),
+        Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
+        Ev(d, "b3", "12:00", "13:30", b3[0], b3[1]),
+        Ev(d, "gym", "13:30", "16:30", "Workout, run, dinner", "", "Fixed"),
+        Ev(d, "test", "16:30", "17:30", f"Daily test – {test}", TEST_DESC),
+        Ev(d, "review", "17:30", "18:30", "Test review + mistake log", REVIEW_DESC),
+        Ev(d, "buffer", "18:30", "19:00", "Buffer + progress report", BUFFER_DESC),
+    ]
+
+
+def weekend(d: date, b1: tuple, b2: tuple, test: str, sunday: bool) -> list[Ev]:
+    evs = [
+        Ev(d, "warmup", "06:45", "07:00", "Warm-up: recall", WARMUP_DESC),
+        Ev(d, "b1", "07:00", "09:00", b1[0], b1[1]),
+        Ev(d, "b2", "09:00", "10:30", b2[0], b2[1]),
+        Ev(d, "test", "10:30", "11:30", f"Daily test – {test}", TEST_DESC),
+        Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
+        Ev(d, "review", "12:00", "13:00", "Test review + mistake log", REVIEW_DESC),
+        Ev(d, "buffer", "13:00", "13:30", "Buffer + progress report", BUFFER_DESC),
+        Ev(d, "gym", "13:30", "16:30", "Workout, run, dinner", "", "Fixed"),
+        Ev(d, "recap", "16:30", "17:00", "Recap: mistake log + tomorrow's plan",
+           "Read through the mistake log once. Read tomorrow's plan. Study day ends 17:00."),
+    ]
+    if sunday:
+        evs.append(Ev(d, "clean", "18:00", "19:00", "Cleaning", "", "Fixed"))
+    return evs
+
+
+def mock(d: date, n: int, weekend_day: bool, sunday: bool = False) -> list[Ev]:
+    mdesc = (f"Mock exam {n}: 3 hours, exam conditions as in Schoolyear: VS Code + Jupyter, cheat sheet only, "
+             "no notes, no internet, no AI. Phone away. Move to the real exam clock time once it is known.")
+    evs = [
+        Ev(d, "warmup", "06:45", "07:00", "Set up mock: files, cheat sheet, phone away", ""),
+        Ev(d, "mock", "07:00", "10:00", f"MOCK EXAM {n} (3 h)", mdesc),
+        Ev(d, "mockreview", "10:00", "11:30", f"Mock {n}: marking + review",
+           "Mark strictly (criteria in the state file). Every lost point -> mistake log."),
+        Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
+        Ev(d, "repair1", "12:00", "13:30", f"Repair from mock {n}: worst topic",
+           "Targeted material + problem set on the weakest topic from the mock."),
+        Ev(d, "gym", "13:30", "16:30", "Workout, run, dinner", "", "Fixed"),
+    ]
+    if weekend_day:
+        evs.append(Ev(d, "recap", "16:30", "17:00", "Recap + progress report",
+                      "Progress report to the planner chat. Study day ends 17:00."))
+        if sunday:
+            evs.append(Ev(d, "clean", "18:00", "19:00", "Cleaning", "", "Fixed"))
+    else:
+        evs += [
+            Ev(d, "repair2", "16:30", "17:30", f"Repair from mock {n}: second topic", ""),
+            Ev(d, "redo", "17:30", "18:30", f"Redo the tasks lost in mock {n} from blank", ""),
+            Ev(d, "buffer", "18:30", "19:00", "Buffer + progress report", BUFFER_DESC),
+        ]
+    return evs
+
+
+# ---------------------------------------------------------------------------
+# The 2-week skeleton (titles = topic + goal; daily detail is set the evening before)
+# ---------------------------------------------------------------------------
+P1 = "Material: Part 1 repo isabelhovdahl/TECH2"
+P2 = "Material: Part 2 repo richardfoltyn/TECH2-H26"
+PS = "Goal: material read + problem set done by block end."
+
+
+def build() -> list[Ev]:
+    E: list[Ev] = []
+
+    # D1 Wed 2.12 – core Python I
+    d = date(2026, 12, 2)
+    day = weekday(d,
+                  ("Core Python 1: types, variables, conversion, f-strings",
+                   f"{P1} – lecture 01 python basics, workshop week02. {PS}"),
+                  ("Core Python 2: strings + string methods, lists, indexing/slicing, help()/dir()",
+                   f"{P1} – lecture 01/03. 20 min on help() and dir(). {PS}"),
+                  ("Core Python 3: dictionaries, tuples, in",
+                   f"{P1} – lectures 02-03, workshops week03-04. {PS}"),
+                  "core Python: types, strings, lists, dicts")
+    day[0] = Ev(d, "warmup", "06:45", "07:30", "COLD CHECK (45 min, no prep)",
+                "Diagnostic only, not graded. Mostly core Python + 3-4 basic pandas tasks. Send to the work "
+                "chat at 07:30 for marking; blocks 2-3 are adjusted from the result.")
+    day[1] = Ev(d, "b1", "07:30", "09:15", day[1].title, day[1].desc)
+    E += day
+
+    # D2 Thu 3.12 – decisions + loops
+    E += weekday(date(2026, 12, 3),
+                 ("Decisions: if/elif/else, comparisons, and/or/not",
+                  f"{P1} – lecture 02, workshop week03. {PS}"),
+                 ("Loops: for, range, while, break, accumulating",
+                  f"{P1} – lecture 03, workshop week04. {PS}"),
+                 ("Loops over lists and dicts + list comprehensions",
+                  f"{P1} – lecture 03, workshop week04. {PS}"),
+                 "decisions + loops")
+
+    # D3 Fri 4.12 – functions, modules, exceptions, Part 1 consolidation
+    E += weekday(date(2026, 12, 4),
+                 ("Functions: def, parameters, defaults, return vs print, scope",
+                  f"{P1} – lecture 04, workshop week05. {PS}"),
+                 ("Modules + imports (math, random), try/except",
+                  f"{P1} – lectures 04-05, workshops week05-06. {PS}"),
+                 ("Part 1 workshops week02-05: redo from blank",
+                  "Cheat sheet only. Goal: every exercise solved without looking at solutions."),
+                 "Part 1 mini-mock")
+
+    # D4 Sat 5.12 – NumPy
+    E += weekend(date(2026, 12, 5),
+                 ("NumPy 1: arrays (array, arange, linspace), shape, reshape, indexing/slicing",
+                  f"{P2} – week 40. {PS}"),
+                 ("NumPy 2: vectorised operations, boolean masks, where, sum/mean/argmax, axis",
+                  f"{P2} – week 40. {PS}"),
+                 "NumPy + core Python", sunday=False)
+
+    # D5 Sun 6.12 – pandas I
+    E += weekend(date(2026, 12, 6),
+                 ("pandas 1: read_csv (sep, usecols), Series/DataFrame, head/info/describe, columns, loc/iloc",
+                  f"{P2} – week 41. {PS}"),
+                 ("pandas 2: boolean filtering, isin, new columns, sort_values, value_counts, missing values",
+                  f"{P2} – week 41. {PS}"),
+                 "pandas basics + core Python", sunday=True)
+
+    # D6 Mon 7.12 – pandas II + plotting
+    E += weekday(date(2026, 12, 7),
+                 ("pandas 3: .str methods, astype, rename/drop, set_index/reset_index",
+                  f"{P2} – weeks 41-42. {PS}"),
+                 ("Plotting 1: matplotlib plot, fig/ax with subplots, title/labels/legend",
+                  f"{P2} – week 42. {PS}"),
+                 ("Plotting 2: bar/barh/scatter/hist, DataFrame.plot, panels with shared axes",
+                  f"{P2} – week 42. {PS}"),
+                 "pandas + plotting")
+
+    # D7 Tue 8.12 – grouping and aggregation
+    E += weekday(date(2026, 12, 8),
+                 ("Groupby 1: groupby + size/count/sum/mean, several keys",
+                  f"{P2} – week 43. {PS}"),
+                 ("Groupby 2: agg, unstack/pivot, crosstab, transform",
+                  f"{P2} – week 43. {PS}"),
+                 ("Groupby 3: shares in percent, periods, top-n per group",
+                  f"{P2} – week 43 + home exam tasks 2-4 (scaled down). {PS}"),
+                 "grouping + aggregation")
+
+    # D8 Wed 9.12 – BUD1 exam morning, concat/merge
+    d = date(2026, 12, 9)
+    E += [
+        Ev(d, "warmup", "06:45", "07:00", "Warm-up: recall", WARMUP_DESC),
+        Ev(d, "b1", "07:00", "08:30", "Concatenating: concat (axis, ignore_index, keys)",
+           f"{P2} – week 44. {PS}"),
+        Ev(d, "budprep", "08:30", "09:00", "To the BUD1 exam room", "", "Fixed"),
+        Ev(d, "bud1", "09:00", "12:00", "BUD1 exam (hand in blank)", "", "Fixed"),
+        Ev(d, "lunch", "12:00", "12:30", "Lunch", "", "Fixed"),
+        Ev(d, "b2", "12:30", "13:30", "Merging: merge (how, on, left_on/right_on), join",
+           f"{P2} – week 44. {PS}"),
+        Ev(d, "gym", "13:30", "16:30", "Workout, run, dinner", "", "Fixed"),
+        Ev(d, "test", "16:30", "17:30", "Daily test – concat + merge + groupby", TEST_DESC),
+        Ev(d, "review", "17:30", "18:30", "Test review + mistake log", REVIEW_DESC),
+        Ev(d, "buffer", "18:30", "19:00", "Buffer: merge practice + progress report", BUFFER_DESC),
+    ]
+
+    # D9 Thu 10.12 – integration, 90-min Part 2 mini-mock
+    d = date(2026, 12, 10)
+    day = weekday(d,
+                  ("Pipeline: read -> clean -> merge -> groupby -> plot (workshop style)",
+                   f"{P2} – weeks 41-44. {PS}"),
+                  ("Functions around pandas steps (home exam task 5 style)",
+                   "Write functions with parameters (category, period, n) that return DataFrames. " + PS),
+                  ("Part 2 workshops: redo from blank",
+                   "Cheat sheet only. Goal: every exercise solved without looking at solutions."),
+                  "Part 2 mini-mock (90 min)")
+    day[6] = Ev(d, "test", "16:30", "18:00", "Daily test – Part 2 mini-mock (90 min)", TEST_DESC)
+    day[7] = Ev(d, "review", "18:00", "19:00", "Mini-mock review + mistake log + progress report", REVIEW_DESC)
+    E += day[:8]
+
+    # D10 Fri 11.12 – reserve / repair
+    E += weekday(date(2026, 12, 11),
+                 ("Repair 1: top item in the mistake log", "Reserve day: content set from progress so far."),
+                 ("Repair 2: second item in the mistake log", "Reserve day: content set from progress so far."),
+                 ("Repair 3: mixed workshop-style tasks", "Reserve day: content set from progress so far."),
+                 "mixed Part 1 + Part 2")
+
+    # D11 Sat 12.12 – mock 1
+    E += mock(date(2026, 12, 12), 1, weekend_day=True)
+
+    # D12 Sun 13.12 – repair from mock 1
+    E += weekend(date(2026, 12, 13),
+                 ("Repair from mock 1: topic A", "Set from the mock 1 review."),
+                 ("Repair from mock 1: topic B", "Set from the mock 1 review."),
+                 "mock 1 weak spots", sunday=True)
+
+    # D13 Mon 14.12 – mock 2
+    E += mock(date(2026, 12, 14), 2, weekend_day=False)
+
+    # D14 Tue 15.12 – light day
+    d = date(2026, 12, 15)
+    E += [
+        Ev(d, "warmup", "06:45", "07:00", "Warm-up: recall", WARMUP_DESC),
+        Ev(d, "b1", "07:00", "09:15", "Rapid recall: Part 1 (core Python)", "Short tasks, high tempo. No new material."),
+        Ev(d, "b2", "09:15", "11:30", "Rapid recall: Part 2 (pandas, groupby, merge, plotting)",
+           "Short tasks, high tempo. No new material."),
+        Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
+        Ev(d, "b3", "12:00", "13:30", "Mistake log: final pass", "Redo every logged mistake once, from blank."),
+        Ev(d, "gym", "13:30", "16:30", "Workout, run, dinner", "", "Fixed"),
+        Ev(d, "test", "16:30", "17:15", "Short mixed test (45 min)", TEST_DESC),
+        Ev(d, "review", "17:15", "18:15", "Review – light", ""),
+        Ev(d, "examprep", "18:15", "19:00", "Exam prep: Schoolyear laptop check, charger, cheat sheet",
+           "Run the Schoolyear Laptop Check. Pack charger. Early night."),
+    ]
+
+    # Exam
+    if EXAM_TIME:
+        E.append(Ev(EXAM_DAY, "exam", EXAM_TIME[0], EXAM_TIME[1], "TECH2 EXAM (3 h, Schoolyear)", "", "Exam"))
+    else:
+        E.append(Ev(EXAM_DAY, "exam", None, None, "TECH2 EXAM (3 h, Schoolyear) – time TBC",
+                    "3-hour digital school exam, 70 %. Time not yet known.", "Exam"))
+    return E
+
+
+# ---------------------------------------------------------------------------
+# iCalendar output (same conventions as the retired Grindeplan feed)
+# ---------------------------------------------------------------------------
+VTIMEZONE = """BEGIN:VTIMEZONE
+TZID:Europe/Oslo
+X-LIC-LOCATION:Europe/Oslo
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE"""
+
+
+def esc(s: str) -> str:
+    s = s.replace(" - ", " – ")
+    return (s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n"))
+
+
+def fold(line: str) -> list[str]:
+    out, cur, n = [], "", 0
+    for ch in line:
+        b = len(ch.encode("utf-8"))
+        if n + b > 75:
+            out.append(cur)
+            cur, n = " " + ch, 1 + b
+        else:
+            cur += ch
+            n += b
+    out.append(cur)
+    return out
+
+
+def to_ics(events: list[Ev]) -> str:
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TECH2 sprint//2026//EN", "CALSCALE:GREGORIAN",
+             "METHOD:PUBLISH", "X-WR-CALNAME:TECH2 sprint", "X-WR-TIMEZONE:Europe/Oslo",
+             "X-WR-CALDESC:TECH2 exam sprint 2.12.-16.12.2026. Generated by tech2/build_tech2.py.",
+             "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"]
+    lines += VTIMEZONE.split("\n")
+    for e in events:
+        title = e.title + (f" [{e.status.upper()}]" if e.status else "")
+        lines.append("BEGIN:VEVENT")
+        lines.append(f"UID:{e.d:%Y%m%d}-{e.slot}@tech2-sprint")
+        lines.append(f"DTSTAMP:{stamp}")
+        if e.start is None:
+            lines.append(f"DTSTART;VALUE=DATE:{e.d:%Y%m%d}")
+            lines.append(f"DTEND;VALUE=DATE:{e.d + timedelta(days=1):%Y%m%d}")
+            lines.append("TRANSP:TRANSPARENT")
+        else:
+            lines.append(f"DTSTART;TZID=Europe/Oslo:{e.d:%Y%m%d}T{e.start.replace(':', '')}00")
+            lines.append(f"DTEND;TZID=Europe/Oslo:{e.d:%Y%m%d}T{e.end.replace(':', '')}00")
+            lines.append("TRANSP:OPAQUE")
+        lines.append(f"SUMMARY:{esc(title)}")
+        if e.desc:
+            lines.append(f"DESCRIPTION:{esc(e.desc)}")
+        lines.append(f"CATEGORIES:{esc(e.kind)}")
+        lines.append("END:VEVENT")
+    lines.append("END:VCALENDAR")
+    out: list[str] = []
+    for ln in lines:
+        out += fold(ln)
+    return "\r\n".join(out) + "\r\n"
+
+
+def check(events: list[Ev]) -> list[str]:
+    """Overlaps, duplicate UIDs, end before start, weekend days past 17:00 (except cleaning)."""
+    problems, seen = [], set()
+
+    def m(t):
+        return int(t[:2]) * 60 + int(t[3:])
+
+    for e in events:
+        uid = f"{e.d}-{e.slot}"
+        if uid in seen:
+            problems.append(f"duplicate slot {uid}")
+        seen.add(uid)
+        if e.start and m(e.end) <= m(e.start):
+            problems.append(f"end before start: {e.d} {e.title}")
+        if e.start and e.d.weekday() >= 5 and e.slot != "clean" and m(e.end) > m("17:00"):
+            problems.append(f"weekend past 17:00: {e.d} {e.title}")
+    timed = sorted((e for e in events if e.start), key=lambda e: (e.d, e.start))
+    for a, b in zip(timed, timed[1:]):
+        if a.d == b.d and m(b.start) < m(a.end):
+            problems.append(f"overlap {a.d}: {a.start}-{a.end} {a.title} / {b.start}-{b.end} {b.title}")
+    return problems
+
+
+if __name__ == "__main__":
+    evs = build()
+    with open("tech2-sprint.ics", "w", encoding="utf-8", newline="") as f:
+        f.write(to_ics(evs))
+    probs = check(evs)
+    print(f"{len(evs)} events written to tech2-sprint.ics")
+    print("Checks:", "OK" if not probs else "\n  " + "\n  ".join(probs))
