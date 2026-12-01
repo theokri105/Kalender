@@ -1,3 +1,5 @@
+> **Retired 1.12.2026 (Stig):** BUD1 dropped, TECH1 done. plan.ics is now an empty feed; build_calendar.py and kurs/*.md are kept for reference only. Do NOT run build_calendar.py (it would restore the old events). TECH2 planning moves to the TECH2 project.
+
 # Grindeplan H26
 
 Study schedule for 27 Oct – 16 Dec 2026, published as an iCalendar feed (`plan.ics`) for Apple Calendar.
