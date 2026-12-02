@@ -19,6 +19,8 @@ from datetime import date, datetime, timedelta, timezone
 
 # ---------------------------------------------------------------------------
 # CHANGELOG (newest first)
+# 2026-12-02  v3: training 13:30-15:00, dinner 16:30-17:15 (all days); afternoons re-laid out.
+#             2.12 from 15:00 changed only (earlier blocks untouched).
 # 2026-12-01  v2: 11.-14.12 = four mock exams (option A); depth + sparring in blocks; compendium in buffer.
 # 2026-12-01  First version: skeleton D1-D14, fixed events, exam 16.12 (time TBC).
 # ---------------------------------------------------------------------------
@@ -54,6 +56,32 @@ BUFFER_DESC = ("Finish what the blocks did not. Then: progress report (paste int
                "plan + next prompt) and the compendium file TECH2-compendium-DNN.md (upload it to the project).")
 
 
+TRAIN = ("13:30", "15:00")
+DINNER = ("16:30", "17:15")
+BLOCKBUF_DESC = ("Finish what the blocks did not. If everything is done: extra sparring on today's weakest "
+                 "concept.")
+
+
+def training(d: date) -> Ev:
+    return Ev(d, "gym", TRAIN[0], TRAIN[1], "Training", "", "Fixed")
+
+
+def dinner(d: date) -> Ev:
+    return Ev(d, "dinner", DINNER[0], DINNER[1], "Dinner", "", "Fixed")
+
+
+def pm_weekday(d: date, test: str) -> list[Ev]:
+    """Weekday afternoon: training, test, buffer, dinner, review, report."""
+    return [
+        training(d),
+        Ev(d, "test", "15:00", "16:00", f"Daily test – {test}", TEST_DESC),
+        Ev(d, "buffer", "16:00", "16:30", "Buffer: finish unfinished block work", BLOCKBUF_DESC),
+        dinner(d),
+        Ev(d, "review", "17:15", "18:15", "Test review + mistake log", REVIEW_DESC),
+        Ev(d, "report", "18:15", "19:00", "Progress report + compendium", BUFFER_DESC),
+    ]
+
+
 def weekday(d: date, b1: tuple, b2: tuple, b3: tuple, test: str, warmup: str = "Warm-up: recall") -> list[Ev]:
     return [
         Ev(d, "warmup", "06:45", "07:00", warmup, WARMUP_DESC),
@@ -61,11 +89,7 @@ def weekday(d: date, b1: tuple, b2: tuple, b3: tuple, test: str, warmup: str = "
         Ev(d, "b2", "09:15", "11:30", b2[0], b2[1]),
         Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
         Ev(d, "b3", "12:00", "13:30", b3[0], b3[1]),
-        Ev(d, "gym", "13:30", "16:30", "Workout, run, dinner", "", "Fixed"),
-        Ev(d, "test", "16:30", "17:30", f"Daily test – {test}", TEST_DESC),
-        Ev(d, "review", "17:30", "18:30", "Test review + mistake log", REVIEW_DESC),
-        Ev(d, "buffer", "18:30", "19:00", "Buffer + progress report", BUFFER_DESC),
-    ]
+    ] + pm_weekday(d, test)
 
 
 def weekend(d: date, b1: tuple, b2: tuple, test: str, sunday: bool) -> list[Ev]:
@@ -76,10 +100,13 @@ def weekend(d: date, b1: tuple, b2: tuple, test: str, sunday: bool) -> list[Ev]:
         Ev(d, "test", "10:30", "11:30", f"Daily test – {test}", TEST_DESC),
         Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
         Ev(d, "review", "12:00", "13:00", "Test review + mistake log", REVIEW_DESC),
-        Ev(d, "buffer", "13:00", "13:30", "Buffer + progress report", BUFFER_DESC),
-        Ev(d, "gym", "13:30", "16:30", "Workout, run, dinner", "", "Fixed"),
-        Ev(d, "recap", "16:30", "17:00", "Recap: mistake log + tomorrow's plan",
-           "Read through the mistake log once. Read tomorrow's plan. Study day ends 17:00."),
+        Ev(d, "buffer", "13:00", "13:30", "Buffer: finish unfinished block work", BLOCKBUF_DESC),
+        training(d),
+        Ev(d, "b3", "15:00", "16:00", "Block 3: consolidation – redo lost test tasks + sparring on weak spots",
+           "No new topic. Redo every test task that lost points, from blank; then sparring on the weakest concept."),
+        Ev(d, "report", "16:00", "16:30", "Progress report + compendium + tomorrow's plan",
+           BUFFER_DESC + " Study day ends at dinner."),
+        dinner(d),
     ]
     if sunday:
         evs.append(Ev(d, "clean", "18:00", "19:00", "Cleaning", "", "Fixed"))
@@ -90,6 +117,8 @@ def mock(d: date, n: int, weekend_day: bool, sunday: bool = False, next_mock: bo
     mdesc = (f"Mock exam {n}: 3 hours, exam conditions as in Schoolyear: VS Code + Jupyter, cheat sheet only, "
              "no notes, no internet, no AI. Phone away. Files come from the mock chat opened the evening before; "
              "do not open them before 07:00. Move to the real exam clock time once it is known.")
+    nxt_t = " + open next mock chat" if next_mock else ""
+    nxt_d = " Open the next mock chat and get the files (do not open them)." if next_mock else ""
     evs = [
         Ev(d, "warmup", "06:45", "07:00", "Set up mock: files, cheat sheet, phone away", ""),
         Ev(d, "mock", "07:00", "10:00", f"MOCK EXAM {n} (3 h)", mdesc),
@@ -98,21 +127,23 @@ def mock(d: date, n: int, weekend_day: bool, sunday: bool = False, next_mock: bo
         Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
         Ev(d, "repair1", "12:00", "13:30", f"Repair from mock {n}: worst topic",
            "Targeted material + problem set on the weakest topic from the mock."),
-        Ev(d, "gym", "13:30", "16:30", "Workout, run, dinner", "", "Fixed"),
+        training(d),
     ]
     if weekend_day:
-        evs.append(Ev(d, "recap", "16:30", "17:00", "Recap + progress report + compendium",
-                      "Progress report to the planner chat, compendium file to the project, open tomorrow's "
-                      "mock chat. Study day ends 17:00."))
+        evs += [
+            Ev(d, "repair2", "15:00", "16:00", f"Repair from mock {n}: second topic", ""),
+            Ev(d, "report", "16:00", "16:30", "Progress report + compendium" + nxt_t,
+               BUFFER_DESC + nxt_d + " Study day ends at dinner."),
+            dinner(d),
+        ]
         if sunday:
             evs.append(Ev(d, "clean", "18:00", "19:00", "Cleaning", "", "Fixed"))
     else:
         evs += [
-            Ev(d, "repair2", "16:30", "17:30", f"Repair from mock {n}: second topic", ""),
-            Ev(d, "redo", "17:30", "18:30", f"Redo the tasks lost in mock {n} from blank", ""),
-            Ev(d, "buffer", "18:30", "19:00",
-               "Buffer + progress report" + (" + open next mock chat" if next_mock else ""),
-               BUFFER_DESC + (" Open the next mock chat and get the files (do not open them)." if next_mock else "")),
+            Ev(d, "repair2", "15:00", "16:30", f"Repair from mock {n}: second topic", ""),
+            dinner(d),
+            Ev(d, "redo", "17:15", "18:15", f"Redo the tasks lost in mock {n} from blank", ""),
+            Ev(d, "report", "18:15", "19:00", "Progress report + compendium" + nxt_t, BUFFER_DESC + nxt_d),
         ]
     return evs
 
@@ -143,7 +174,15 @@ def build() -> list[Ev]:
                 "Diagnostic only, not graded. Mostly core Python + 3-4 basic pandas tasks. Send to the work "
                 "chat at 07:30 for marking; blocks 2-3 are adjusted from the result.")
     day[1] = Ev(d, "b1", "07:30", "09:15", day[1].title, day[1].desc)
-    E += day
+    # Changed 2.12 at 15:04 (new training/dinner times arrived mid-day): today's test goes after dinner.
+    E += day[:5] + [
+        training(d),
+        Ev(d, "buffer", "15:00", "16:30", "Catch-up: finish blocks 1-3", BLOCKBUF_DESC),
+        dinner(d),
+        Ev(d, "test", "17:15", "18:15", "Daily test – core Python: types, strings, lists, dicts", TEST_DESC),
+        Ev(d, "review", "18:15", "19:00", "Test review + progress report + compendium",
+           REVIEW_DESC + " " + BUFFER_DESC),
+    ]
 
     # D2 Thu 3.12 – decisions + loops
     E += weekday(date(2026, 12, 3),
@@ -212,11 +251,7 @@ def build() -> list[Ev]:
         Ev(d, "lunch", "12:00", "12:30", "Lunch", "", "Fixed"),
         Ev(d, "b2", "12:30", "13:30", "Merging: merge (how, on, left_on/right_on), join",
            f"{P2} – week 44. {PS}"),
-        Ev(d, "gym", "13:30", "16:30", "Workout, run, dinner", "", "Fixed"),
-        Ev(d, "test", "16:30", "17:30", "Daily test – concat + merge + groupby", TEST_DESC),
-        Ev(d, "review", "17:30", "18:30", "Test review + mistake log", REVIEW_DESC),
-        Ev(d, "buffer", "18:30", "19:00", "Buffer: merge practice + progress report", BUFFER_DESC),
-    ]
+    ] + pm_weekday(d, "concat + merge + groupby")
 
     # D9 Thu 10.12 – integration, 90-min Part 2 mini-mock
     d = date(2026, 12, 10)
@@ -228,11 +263,14 @@ def build() -> list[Ev]:
                   ("Part 2 workshops: redo from blank",
                    "Cheat sheet only. Goal: every exercise solved without looking at solutions."),
                   "Part 2 mini-mock (90 min)")
-    day[6] = Ev(d, "test", "16:30", "18:00", "Daily test – Part 2 mini-mock (90 min)", TEST_DESC)
-    day[7] = Ev(d, "review", "18:00", "19:00", "Mini-mock review + report + open mock 1 chat",
-                REVIEW_DESC + " Then progress report, compendium file, and open the mock 1 chat (get the files, "
-                "do not open them).")
-    E += day[:8]
+    E += day[:5] + [
+        training(d),
+        Ev(d, "test", "15:00", "16:30", "Daily test – Part 2 mini-mock (90 min)", TEST_DESC),
+        dinner(d),
+        Ev(d, "review", "17:15", "18:15", "Mini-mock review + mistake log", REVIEW_DESC),
+        Ev(d, "report", "18:15", "19:00", "Progress report + compendium + open mock 1 chat",
+           BUFFER_DESC + " Open the mock 1 chat and get the files (do not open them)."),
+    ]
 
     # D10-D13: four mock exams (option A, agreed 1.12). Repair happens in the afternoons.
     E += mock(date(2026, 12, 11), 1, weekend_day=False)
@@ -249,9 +287,11 @@ def build() -> list[Ev]:
            "Short tasks, high tempo. No new material."),
         Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
         Ev(d, "b3", "12:00", "13:30", "Mistake log: final pass", "Redo every logged mistake once, from blank."),
-        Ev(d, "gym", "13:30", "16:30", "Workout, run, dinner", "", "Fixed"),
-        Ev(d, "test", "16:30", "17:15", "Short mixed test (45 min)", TEST_DESC),
-        Ev(d, "review", "17:15", "18:15", "Review – light", ""),
+        training(d),
+        Ev(d, "test", "15:00", "15:45", "Short mixed test (45 min)", TEST_DESC),
+        Ev(d, "review", "15:45", "16:30", "Review – light", ""),
+        dinner(d),
+        Ev(d, "compendium", "17:15", "18:15", "Compendium: final read-through", "Read, don't drill."),
         Ev(d, "examprep", "18:15", "19:00", "Exam prep: Schoolyear laptop check, charger, cheat sheet",
            "Run the Schoolyear Laptop Check. Pack charger. Early night."),
     ]
@@ -353,7 +393,7 @@ def check(events: list[Ev]) -> list[str]:
         seen.add(uid)
         if e.start and m(e.end) <= m(e.start):
             problems.append(f"end before start: {e.d} {e.title}")
-        if e.start and e.d.weekday() >= 5 and e.slot != "clean" and m(e.end) > m("17:00"):
+        if e.start and e.d.weekday() >= 5 and e.slot not in ("clean", "dinner") and m(e.end) > m("17:00"):
             problems.append(f"weekend past 17:00: {e.d} {e.title}")
     timed = sorted((e for e in events if e.start), key=lambda e: (e.d, e.start))
     for a, b in zip(timed, timed[1:]):
