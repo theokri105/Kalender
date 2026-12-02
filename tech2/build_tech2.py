@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 
 # ---------------------------------------------------------------------------
 # CHANGELOG (newest first)
+# 2026-12-02  v4: D1 statuses from progress report; D2 warm-up/B2/B3/test adjusted.
 # 2026-12-02  v3: training 13:30-15:00, dinner 16:30-17:15 (all days); afternoons re-laid out.
 #             2.12 from 15:00 changed only (earlier blocks untouched).
 # 2026-12-01  v2: 11.-14.12 = four mock exams (option A); depth + sparring in blocks; compendium in buffer.
@@ -173,7 +174,9 @@ def build() -> list[Ev]:
     day[0] = Ev(d, "warmup", "06:45", "07:30", "COLD CHECK (45 min, no prep)",
                 "Diagnostic only, not graded. Mostly core Python + 3-4 basic pandas tasks. Send to the work "
                 "chat at 07:30 for marking; blocks 2-3 are adjusted from the result.")
-    day[1] = Ev(d, "b1", "07:30", "09:15", day[1].title, day[1].desc)
+    day[1] = Ev(d, "b1", "07:30", "09:15", day[1].title, day[1].desc, status="partly done")
+    day[2].status = "not done – merged into B3"
+    day[4].status = "done, shortened"
     # Changed 2.12 at 15:04 (new training/dinner times arrived mid-day): today's test goes after dinner.
     E += day[:5] + [
         training(d),
@@ -187,12 +190,13 @@ def build() -> list[Ev]:
     # D2 Thu 3.12 – decisions + loops
     E += weekday(date(2026, 12, 3),
                  ("Decisions: if/elif/else, comparisons, and/or/not",
-                  f"{P1} – lecture 02, workshop week03. {PS}"),
-                 ("Loops: for, range, while, break, accumulating",
+                  f"{P1} – lecture 02, workshop week03. Incl. the `a and b == x` precedence trap. {PS}"),
+                 ("Loops: for, range, while, break, accumulating + counting into a dict",
                   f"{P1} – lecture 03, workshop week04. {PS}"),
-                 ("Loops over lists and dicts + list comprehensions",
-                  f"{P1} – lecture 03, workshop week04. {PS}"),
-                 "decisions + loops")
+                 ("Loops over lists and dicts + list comprehensions + list vs tuple vs set",
+                  f"{P1} – lecture 03, workshop week04. List/tuple/set moved from D1. {PS}"),
+                 "decisions + loops + strings repair",
+                 warmup="Warm-up: strings repair first (D1 < 70 %)")
 
     # D3 Fri 4.12 – functions, modules, exceptions, Part 1 consolidation
     E += weekday(date(2026, 12, 4),
