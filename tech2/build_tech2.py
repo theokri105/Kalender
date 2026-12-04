@@ -19,6 +19,8 @@ from datetime import date, datetime, timedelta, timezone
 
 # ---------------------------------------------------------------------------
 # CHANGELOG (newest first)
+# 2026-12-04  v6: D2 statuses; 4.12 re-planned from 10:45 (D2 B2/B3/test); 5.12 = functions, try/except,
+#             Part 1 mini-mock, NumPy essentials (compressed). Back on the skeleton from 6.12.
 # 2026-12-02  v4: D1 statuses from progress report; D2 warm-up/B2/B3/test adjusted.
 # 2026-12-02  v3: training 13:30-15:00, dinner 16:30-17:15 (all days); afternoons re-laid out.
 #             2.12 from 15:00 changed only (earlier blocks untouched).
@@ -197,24 +199,43 @@ def build() -> list[Ev]:
                   f"{P1} – lecture 03, workshop week04. List/tuple/set moved from D1. {PS}"),
                  "decisions + loops + strings repair",
                  warmup="Warm-up: strings repair first (D1 < 70 %)")
+    for ev in E:
+        if ev.d == date(2026, 12, 3):
+            if ev.slot == "b1":
+                ev.status = "partly done – finished 4.12 morning"
+            elif ev.slot in ("b2", "b3", "test"):
+                ev.status = "not done – moved to 4.12"
 
-    # D3 Fri 4.12 – functions, modules, exceptions, Part 1 consolidation
-    E += weekday(date(2026, 12, 4),
-                 ("Functions: def, parameters, defaults, return vs print, scope",
-                  f"{P1} – lecture 04, workshop week05. {PS}"),
-                 ("Modules + imports (math, random), try/except",
-                  f"{P1} – lectures 04-05, workshops week05-06. {PS}"),
-                 ("Part 1 workshops week02-05: redo from blank",
-                  "Cheat sheet only. Goal: every exercise solved without looking at solutions."),
-                 "Part 1 mini-mock")
+    # D3 Fri 4.12 – re-planned at 10:39: morning went to D2 B1; D2 B2/B3/test today; functions -> 5.12
+    d = date(2026, 12, 4)
+    E += [
+        Ev(d, "warmup", "06:45", "07:00", "Warm-up: recall", WARMUP_DESC),
+        Ev(d, "b1", "07:00", "09:15", "Functions: def, parameters, defaults, return vs print, scope",
+           f"{P1} – lecture 04, workshop week05.", status="not done – D2 B1 finished instead; moved to 5.12"),
+        Ev(d, "b2", "09:15", "10:45", "Modules + imports (math, random), try/except",
+           f"{P1} – lectures 04-05.", status="not done – moved to 5.12"),
+        Ev(d, "b2b", "10:45", "11:30", "D2 Block 2: loops – for, range, while, break, accumulating, counting into a dict",
+           f"{P1} – lecture 03, workshop week04. {PS}"),
+        Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
+        Ev(d, "b3", "12:00", "13:30",
+           "Loops (finish) + D2 Block 3 compact: comprehensions, list vs tuple vs set (20 min)",
+           f"{P1} – lecture 03, workshop week04. Problem set: 4-5 tasks. {PS}"),
+    ] + pm_weekday(d, "decisions + loops + comprehensions + repair items")
 
-    # D4 Sat 5.12 – NumPy
-    E += weekend(date(2026, 12, 5),
-                 ("NumPy 1: arrays (array, arange, linspace), shape, reshape, indexing/slicing",
-                  f"{P2} – week 40. {PS}"),
-                 ("NumPy 2: vectorised operations, boolean masks, where, sum/mean/argmax, axis",
-                  f"{P2} – week 40. {PS}"),
-                 "NumPy + core Python", sunday=False)
+    # D4 Sat 5.12 – re-planned 4.12: D3 content (functions, try/except) + NumPy compressed to one block
+    d = date(2026, 12, 5)
+    day = weekend(d,
+                  ("Functions: def, parameters, defaults, return vs print, scope",
+                   f"{P1} – lecture 04, workshop week05. Incl. D1 B1 P6 (return vs print). {PS}"),
+                  ("try/except + modules (math, random) + error types",
+                   f"{P1} – lectures 04-05. ValueError vs SyntaxError vs ZeroDivisionError. {PS}"),
+                  "Part 1 mini-mock (decisions, loops, dicts, functions)", sunday=False)
+    for i, ev in enumerate(day):
+        if ev.slot == "b3":
+            day[i] = Ev(d, "b3", "15:00", "16:00",
+                        "NumPy essentials: array, arange/linspace, shape, indexing, vectorised ops, masks, where, sum/mean/argmax",
+                        f"{P2} – week 40. Compressed to one block (rule 7: behind schedule). Only what pandas builds on. {PS}")
+    E += day
 
     # D5 Sun 6.12 – pandas I
     E += weekend(date(2026, 12, 6),
@@ -222,7 +243,7 @@ def build() -> list[Ev]:
                   f"{P2} – week 41. {PS}"),
                  ("pandas 2: boolean filtering, isin, new columns, sort_values, value_counts, missing values",
                   f"{P2} – week 41. {PS}"),
-                 "pandas basics + core Python", sunday=True)
+                 "pandas basics + NumPy + core Python", sunday=True)
 
     # D6 Mon 7.12 – pandas II + plotting
     E += weekday(date(2026, 12, 7),
