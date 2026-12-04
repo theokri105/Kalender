@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 
 # ---------------------------------------------------------------------------
 # CHANGELOG (newest first)
+# 2026-12-04  v7: 4.12 extra session 18:00-18:45 (functions head start); review 45 min, report 15 min.
 # 2026-12-04  v6: D2 statuses; 4.12 re-planned from 10:45 (D2 B2/B3/test); 5.12 = functions, try/except,
 #             Part 1 mini-mock, NumPy essentials (compressed). Back on the skeleton from 6.12.
 # 2026-12-02  v4: D1 statuses from progress report; D2 warm-up/B2/B3/test adjusted.
@@ -220,12 +221,20 @@ def build() -> list[Ev]:
         Ev(d, "b3", "12:00", "13:30",
            "Loops (finish) + D2 Block 3 compact: comprehensions, list vs tuple vs set (20 min)",
            f"{P1} – lecture 03, workshop week04. Problem set: 4-5 tasks. {PS}"),
-    ] + pm_weekday(d, "decisions + loops + comprehensions + repair items")
+        training(d),
+        Ev(d, "test", "15:00", "16:00", "Daily test – decisions + loops + comprehensions + repair items", TEST_DESC),
+        Ev(d, "buffer", "16:00", "16:30", "Buffer: finish loops + comprehensions", BLOCKBUF_DESC),
+        dinner(d),
+        Ev(d, "review", "17:15", "18:00", "Test review + mistake log (45 min)", REVIEW_DESC),
+        Ev(d, "extra", "18:00", "18:45", "Extra session: head start on functions – def, parameters, return vs print",
+           f"{P1} – lecture 04. Added 4.12 to catch up; 5.12 Block 1 continues from here (defaults, scope). {PS}"),
+        Ev(d, "report", "18:45", "19:00", "Progress report + compendium", BUFFER_DESC),
+    ]
 
     # D4 Sat 5.12 – re-planned 4.12: D3 content (functions, try/except) + NumPy compressed to one block
     d = date(2026, 12, 5)
     day = weekend(d,
-                  ("Functions: def, parameters, defaults, return vs print, scope",
+                  ("Functions (continued from 4.12 extra session): defaults, scope, functions with dicts/loops",
                    f"{P1} – lecture 04, workshop week05. Incl. D1 B1 P6 (return vs print). {PS}"),
                   ("try/except + modules (math, random) + error types",
                    f"{P1} – lectures 04-05. ValueError vs SyntaxError vs ZeroDivisionError. {PS}"),
