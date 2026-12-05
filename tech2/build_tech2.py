@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 
 # ---------------------------------------------------------------------------
 # CHANGELOG (newest first)
+# 2026-12-05  v8: 4.12 statuses; 5.12 re-planned from 09:50 (no training, ends 18:30).
 # 2026-12-04  v7: 4.12 extra session 18:00-18:45 (functions head start); review 45 min, report 15 min.
 # 2026-12-04  v6: D2 statuses; 4.12 re-planned from 10:45 (D2 B2/B3/test); 5.12 = functions, try/except,
 #             Part 1 mini-mock, NumPy essentials (compressed). Back on the skeleton from 6.12.
@@ -220,31 +221,44 @@ def build() -> list[Ev]:
         Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
         Ev(d, "b3", "12:00", "13:30",
            "Loops (finish) + D2 Block 3 compact: comprehensions, list vs tuple vs set (20 min)",
-           f"{P1} – lecture 03, workshop week04. Problem set: 4-5 tasks. {PS}"),
+           f"{P1} – lecture 03, workshop week04. Problem set: 4-5 tasks. {PS}",
+           status="done – finished 5.12 morning"),
         training(d),
-        Ev(d, "test", "15:00", "16:00", "Daily test – decisions + loops + comprehensions + repair items", TEST_DESC),
+        Ev(d, "test", "15:00", "16:00", "Daily test – decisions + loops + comprehensions + repair items", TEST_DESC,
+           status="not done – folded into 5.12 mini-mock"),
         Ev(d, "buffer", "16:00", "16:30", "Buffer: finish loops + comprehensions", BLOCKBUF_DESC),
         dinner(d),
-        Ev(d, "review", "17:15", "18:00", "Test review + mistake log (45 min)", REVIEW_DESC),
+        Ev(d, "review", "17:15", "18:00", "Test review + mistake log (45 min)", REVIEW_DESC, status="not done"),
         Ev(d, "extra", "18:00", "18:45", "Extra session: head start on functions – def, parameters, return vs print",
-           f"{P1} – lecture 04. Added 4.12 to catch up; 5.12 Block 1 continues from here (defaults, scope). {PS}"),
+           f"{P1} – lecture 04. Added 4.12 to catch up; 5.12 Block 1 continues from here (defaults, scope). {PS}",
+           status="not done – functions start 5.12"),
         Ev(d, "report", "18:45", "19:00", "Progress report + compendium", BUFFER_DESC),
     ]
 
-    # D4 Sat 5.12 – re-planned 4.12: D3 content (functions, try/except) + NumPy compressed to one block
+    # D4 Sat 5.12 – re-planned 09:46: morning went to finishing D3 B3; no training today; day ends 18:30
     d = date(2026, 12, 5)
-    day = weekend(d,
-                  ("Functions (continued from 4.12 extra session): defaults, scope, functions with dicts/loops",
-                   f"{P1} – lecture 04, workshop week05. Incl. D1 B1 P6 (return vs print). {PS}"),
-                  ("try/except + modules (math, random) + error types",
-                   f"{P1} – lectures 04-05. ValueError vs SyntaxError vs ZeroDivisionError. {PS}"),
-                  "Part 1 mini-mock (decisions, loops, dicts, functions)", sunday=False)
-    for i, ev in enumerate(day):
-        if ev.slot == "b3":
-            day[i] = Ev(d, "b3", "15:00", "16:00",
-                        "NumPy essentials: array, arange/linspace, shape, indexing, vectorised ops, masks, where, sum/mean/argmax",
-                        f"{P2} – week 40. Compressed to one block (rule 7: behind schedule). Only what pandas builds on. {PS}")
-    E += day
+    E += [
+        Ev(d, "warmup", "06:45", "07:00", "Warm-up: recall", WARMUP_DESC),
+        Ev(d, "b1", "07:00", "09:00", "Functions: def, parameters, defaults, return vs print, scope",
+           f"{P1} – lecture 04.", status="not done – D3 Block 3 finished instead; functions 10:00"),
+        Ev(d, "warmup2", "09:50", "10:00", "Warm-up: error types – syntax vs runtime (repair)",
+           "For 5-6 lines: syntax error or runtime error (and which)? Test: can the characters be read at all?"),
+        Ev(d, "b1b", "10:00", "11:30", "Block 1: functions – def, parameters, defaults, return vs print, scope",
+           f"{P1} – lecture 04, workshop week05. Incl. D1 B1 P6. Problem set 5 tasks (~50 min). {PS}"),
+        Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
+        Ev(d, "b2", "12:00", "13:15", "Block 2: try/except + modules (math, random) + error types",
+           f"{P1} – lectures 04-05. Problem set 4 tasks. {PS}"),
+        Ev(d, "test", "13:15", "14:15", "Daily test – Part 1 mini-mock (starts on time)",
+           TEST_DESC + " Covers decisions, loops, comprehensions, dicts, functions, try/except + repair items."),
+        Ev(d, "review", "14:15", "15:00", "Test review + mistake log", REVIEW_DESC),
+        Ev(d, "b3", "15:00", "16:30",
+           "Block 3: NumPy essentials – array, arange/linspace, shape, indexing, vectorised ops, masks, where, sum/mean/argmax",
+           f"{P2} – week 40. Only what pandas builds on. {PS}"),
+        dinner(d),
+        Ev(d, "extra", "17:15", "18:00", "Block 4: finish NumPy set; then pandas head start (read_csv, DataFrame vs Series)",
+           f"{P2} – week 41."),
+        Ev(d, "report", "18:00", "18:30", "Progress report + compendium", BUFFER_DESC),
+    ]
 
     # D5 Sun 6.12 – pandas I
     E += weekend(date(2026, 12, 6),
@@ -427,7 +441,8 @@ def check(events: list[Ev]) -> list[str]:
         seen.add(uid)
         if e.start and m(e.end) <= m(e.start):
             problems.append(f"end before start: {e.d} {e.title}")
-        if e.start and e.d.weekday() >= 5 and e.slot not in ("clean", "dinner") and m(e.end) > m("17:00"):
+        if (e.start and e.d.weekday() >= 5 and e.d != date(2026, 12, 5)
+                and e.slot not in ("clean", "dinner") and m(e.end) > m("17:00")):
             problems.append(f"weekend past 17:00: {e.d} {e.title}")
     timed = sorted((e for e in events if e.start), key=lambda e: (e.d, e.start))
     for a, b in zip(timed, timed[1:]):
