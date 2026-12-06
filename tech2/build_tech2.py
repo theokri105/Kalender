@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 
 # ---------------------------------------------------------------------------
 # CHANGELOG (newest first)
+# 2026-12-06  v10: 5.12 statuses; 6.12 re-planned from 12:15 (home, 12:15-16:00 + 18:30-20:30, videos).
 # 2026-12-05  v8: 4.12 statuses; 5.12 re-planned from 09:50 (no training, ends 18:30).
 # 2026-12-04  v7: 4.12 extra session 18:00-18:45 (functions head start); review 45 min, report 15 min.
 # 2026-12-04  v6: D2 statuses; 4.12 re-planned from 10:45 (D2 B2/B3/test); 5.12 = functions, try/except,
@@ -247,26 +248,48 @@ def build() -> list[Ev]:
            f"{P1} – lecture 04, workshop week05. Incl. D1 B1 P6. Problem set 5 tasks (~50 min). {PS}"),
         Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
         Ev(d, "b2", "12:00", "13:15", "Block 2: try/except + modules (math, random) + error types",
-           f"{P1} – lectures 04-05. Problem set 4 tasks. {PS}"),
+           f"{P1} – lectures 04-05. Problem set 4 tasks. {PS}", status="not done – try/except folded into 6.12"),
         Ev(d, "test", "13:15", "14:15", "Daily test – Part 1 mini-mock (starts on time)",
            TEST_DESC + " Covers decisions, loops, comprehensions, dicts, functions, try/except + repair items."),
         Ev(d, "review", "14:15", "15:00", "Test review + mistake log", REVIEW_DESC),
         Ev(d, "b3", "15:00", "16:30",
            "Block 3: NumPy essentials – array, arange/linspace, shape, indexing, vectorised ops, masks, where, sum/mean/argmax",
-           f"{P2} – week 40. Only what pandas builds on. {PS}"),
+           f"{P2} – week 40. Only what pandas builds on. {PS}", status="done – finished 6.12 ~12:00"),
         dinner(d),
         Ev(d, "extra", "17:15", "18:00", "Block 4: finish NumPy set; then pandas head start (read_csv, DataFrame vs Series)",
-           f"{P2} – week 41."),
+           f"{P2} – week 41.", status="not done"),
         Ev(d, "report", "18:00", "18:30", "Progress report + compendium", BUFFER_DESC),
     ]
 
-    # D5 Sun 6.12 – pandas I
-    E += weekend(date(2026, 12, 6),
-                 ("pandas 1: read_csv (sep, usecols), Series/DataFrame, head/info/describe, columns, loc/iloc",
-                  f"{P2} – week 41. {PS}"),
-                 ("pandas 2: boolean filtering, isin, new columns, sort_values, value_counts, missing values",
-                  f"{P2} – week 41. {PS}"),
-                 "pandas basics + NumPy + core Python", sunday=True)
+    # D5 Sun 6.12 – re-planned 12:11: morning went to finishing D4 NumPy; Stig works at home 12:15-16:00
+    # and 18:30-20:30; training + dinner 16:00-18:30; cleaning cleared.
+    d = date(2026, 12, 6)
+    VID = "Video segment: watch and code along on the second monitor; then the problem set. "
+    E += [
+        Ev(d, "warmup", "06:45", "07:00", "Warm-up: recall", WARMUP_DESC, status="not done"),
+        Ev(d, "b1", "07:00", "09:00", "pandas 1: read_csv, Series/DataFrame, loc/iloc",
+           f"{P2} – week 41.", status="not done – D4 NumPy finished instead; moved to 12:50"),
+        Ev(d, "b2", "09:00", "10:30", "pandas 2: filtering, new columns, sorting, missing values",
+           f"{P2} – week 41.", status="not done – moved to 14:20"),
+        Ev(d, "test_am", "10:30", "11:30", "Daily test – pandas basics", TEST_DESC, status="not done – moved to 18:30"),
+        Ev(d, "warmup2", "12:15", "12:35", "Warm-up: conditions from words + fix-its (.items(), split unpack, mutation)",
+           "4 conditions from words (at least / under / more than / at most) + 3 fix-its."),
+        Ev(d, "redo", "12:35", "12:50", "Redo D4 test T4 (top city) + T5(c) from blank", "5-7 min each, then check."),
+        Ev(d, "b1b", "12:50", "14:20",
+           "Block 1: pandas 1 – read_csv (sep, usecols), Series vs DataFrame, head/info/describe, columns, loc/iloc",
+           VID + f"{P2} – week 41. Videos: Data School 'How do I read a tabular data file into pandas?' and "
+           f"'How do I select multiple rows and columns from a pandas DataFrame?'. {PS}"),
+        Ev(d, "b2b", "14:20", "15:50",
+           "Block 2: pandas 2 – filtering (masks, &, |, isin), new columns, sort_values, value_counts, missing values",
+           VID + f"{P2} – week 41. Video: Data School 'How do I apply multiple filter criteria to a pandas "
+           f"DataFrame?'. Returns-new vs inplace (builds on mutation vs rebinding). Incl. 1 try/except task. {PS}"),
+        Ev(d, "buffer", "15:50", "16:00", "Buffer: save, note where you stopped", BLOCKBUF_DESC),
+        Ev(d, "gym", "16:00", "18:30", "Training + dinner", "", "Fixed"),
+        Ev(d, "test", "18:30", "19:30", "Daily test – pandas basics + NumPy + core Python + try/except",
+           TEST_DESC + " Incl. 1 exact-output task and boundary words (at least/under)."),
+        Ev(d, "review", "19:30", "20:10", "Test review + redo lost tasks from blank", REVIEW_DESC),
+        Ev(d, "report", "20:10", "20:30", "Progress report + compendium", BUFFER_DESC),
+    ]
 
     # D6 Mon 7.12 – pandas II + plotting
     E += weekday(date(2026, 12, 7),
@@ -441,7 +464,7 @@ def check(events: list[Ev]) -> list[str]:
         seen.add(uid)
         if e.start and m(e.end) <= m(e.start):
             problems.append(f"end before start: {e.d} {e.title}")
-        if (e.start and e.d.weekday() >= 5 and e.d != date(2026, 12, 5)
+        if (e.start and e.d.weekday() >= 5 and e.d not in (date(2026, 12, 5), date(2026, 12, 6))
                 and e.slot not in ("clean", "dinner") and m(e.end) > m("17:00")):
             problems.append(f"weekend past 17:00: {e.d} {e.title}")
     timed = sorted((e for e in events if e.start), key=lambda e: (e.d, e.start))
