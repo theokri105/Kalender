@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 
 # ---------------------------------------------------------------------------
 # CHANGELOG (newest first)
+# 2026-12-09  v11: statuses 6.-8.12; 9.12 re-planned from 12:00 (groupby starts).
 # 2026-12-06  v10: 5.12 statuses; 6.12 re-planned from 12:15 (home, 12:15-16:00 + 18:30-20:30, videos).
 # 2026-12-05  v8: 4.12 statuses; 5.12 re-planned from 09:50 (no training, ends 18:30).
 # 2026-12-04  v7: 4.12 extra session 18:00-18:45 (functions head start); review 45 min, report 15 min.
@@ -311,18 +312,26 @@ def build() -> list[Ev]:
                   f"{P2} – week 43 + home exam tasks 2-4 (scaled down). {PS}"),
                  "grouping + aggregation")
 
-    # D8 Wed 9.12 – BUD1 exam morning, concat/merge
+    # D8 Wed 9.12 – re-planned 11:50: morning went to D6 B1 (cleaning); groupby starts now
     d = date(2026, 12, 9)
     E += [
         Ev(d, "warmup", "06:45", "07:00", "Warm-up: recall", WARMUP_DESC),
         Ev(d, "b1", "07:00", "08:30", "Concatenating: concat (axis, ignore_index, keys)",
-           f"{P2} – week 44. {PS}"),
+           f"{P2} – week 44.", status="not done – pandas 3 (cleaning) done 09:55-11:20 instead"),
         Ev(d, "budprep", "08:30", "09:00", "To the BUD1 exam room", "", "Fixed"),
         Ev(d, "bud1", "09:00", "12:00", "BUD1 exam (hand in blank)", "", "Fixed"),
-        Ev(d, "lunch", "12:00", "12:30", "Lunch", "", "Fixed"),
-        Ev(d, "b2", "12:30", "13:30", "Merging: merge (how, on, left_on/right_on), join",
-           f"{P2} – week 44. {PS}"),
-    ] + pm_weekday(d, "concat + merge + groupby")
+        Ev(d, "redo", "12:00", "12:30", "Redo D5 B2 lost tasks from blank (Q2, Q4(b)(c), Q6)", ""),
+        Ev(d, "b2", "12:30", "13:30", "groupby 1: size/count/sum/mean, several keys (+ video)",
+           f"{P2} – week 43. Video: Data School 'How do I use the groupby method in pandas?'. 4 tasks. {PS}"),
+        training(d),
+        Ev(d, "test", "15:00", "16:00", "Daily test – pandas 1-3 + groupby 1 + function(df, param) pattern", TEST_DESC),
+        Ev(d, "drill", "16:00", "16:30", "Pattern drill: the 10 core pandas patterns from blank", ""),
+        dinner(d),
+        Ev(d, "review", "17:15", "18:00", "Test review + redo lost tasks", REVIEW_DESC),
+        Ev(d, "b3", "18:00", "18:45", "groupby 2: agg, unstack, shares in percent",
+           f"{P2} – week 43. {PS}"),
+        Ev(d, "report", "18:45", "19:00", "Progress report + compendium", BUFFER_DESC),
+    ]
 
     # D9 Thu 10.12 – integration, 90-min Part 2 mini-mock
     d = date(2026, 12, 10)
@@ -366,6 +375,24 @@ def build() -> list[Ev]:
         Ev(d, "examprep", "18:15", "19:00", "Exam prep: Schoolyear laptop check, charger, cheat sheet",
            "Run the Schoolyear Laptop Check. Pack charger. Early night."),
     ]
+
+    # Statuses from progress reports (days that are over)
+    STATUS = {
+        (date(2026, 12, 6), "b1b"): "done 8.12",
+        (date(2026, 12, 6), "b2b"): "partly done 8.12",
+        (date(2026, 12, 6), "test"): "not done",
+        (date(2026, 12, 7), "b1"): "not done",
+        (date(2026, 12, 7), "b2"): "not done",
+        (date(2026, 12, 7), "b3"): "not done",
+        (date(2026, 12, 7), "test"): "not done",
+        (date(2026, 12, 8), "b1"): "not done – D5 pandas 1-2 done instead",
+        (date(2026, 12, 8), "b2"): "not done – D5 pandas 1-2 done instead",
+        (date(2026, 12, 8), "b3"): "not done",
+        (date(2026, 12, 8), "test"): "not done",
+    }
+    for ev in E:
+        if (ev.d, ev.slot) in STATUS:
+            ev.status = STATUS[(ev.d, ev.slot)]
 
     # Exam
     if EXAM_TIME:
