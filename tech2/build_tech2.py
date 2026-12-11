@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 
 # ---------------------------------------------------------------------------
 # CHANGELOG (newest first)
+# 2026-12-11  v12: statuses 9.-10.12; 11.12 re-planned; two mocks (12.12, 14.12), 13.12 repair day.
 # 2026-12-09  v11: statuses 6.-8.12; 9.12 re-planned from 12:00 (groupby starts).
 # 2026-12-06  v10: 5.12 statuses; 6.12 re-planned from 12:15 (home, 12:15-16:00 + 18:30-20:30, videos).
 # 2026-12-05  v8: 4.12 statuses; 5.12 re-planned from 09:50 (no training, ends 18:30).
@@ -352,11 +353,43 @@ def build() -> list[Ev]:
            BUFFER_DESC + " Open the mock 1 chat and get the files (do not open them)."),
     ]
 
-    # D10-D13: four mock exams (option A, agreed 1.12). Repair happens in the afternoons.
-    E += mock(date(2026, 12, 11), 1, weekend_day=False)
-    E += mock(date(2026, 12, 12), 2, weekend_day=True)
-    E += mock(date(2026, 12, 13), 3, weekend_day=True, sunday=True)
-    E += mock(date(2026, 12, 14), 4, weekend_day=False, next_mock=False)
+    # D10 Fri 11.12 – re-planned 08:45 (10.12 lost; option A: two mocks, decided by planner 11.12)
+    d = date(2026, 12, 11)
+    E += [
+        Ev(d, "warmup", "08:50", "09:10", "Warm-up: function(df, param) – one value == vs list isin; groupby -> reset_index", ""),
+        Ev(d, "test", "09:10", "10:10", "Timed test: the unused D08 test (60 min)", TEST_DESC),
+        Ev(d, "b1", "10:10", "11:30", "merge + concat (how, on, keys; check row counts)",
+           f"{P2} – week 44. Video: search YouTube for Data School 'How to merge DataFrames in pandas'. 4 tasks. {PS}"),
+        Ev(d, "lunch", "11:30", "12:00", "Lunch", "", "Fixed"),
+        Ev(d, "b2", "12:00", "13:30", "Plotting essentials: fig/ax, plot/bar/barh, title/labels/legend, 2 panels",
+           f"{P2} – week 42. Video: search YouTube for Corey Schafer 'Matplotlib Tutorial (Part 1)'. 4 tasks. {PS}"),
+        training(d),
+        Ev(d, "review", "15:00", "16:00", "Test review + redo lost tasks from blank", REVIEW_DESC),
+        Ev(d, "drill", "16:00", "16:30", "Pattern drill: the 10 core pandas patterns from blank", ""),
+        dinner(d),
+        Ev(d, "minimock", "17:15", "18:45", "Part 2 mini-mock (90 min): read -> clean -> merge -> groupby -> plot + function(df, param)",
+           TEST_DESC),
+        Ev(d, "report", "18:45", "19:00", "Progress report + compendium + open mock 1 chat",
+           BUFFER_DESC + " Open the mock 1 chat and get the files (do not open them)."),
+    ]
+
+    # D11 Sat 12.12 – mock 1
+    E += mock(date(2026, 12, 12), 1, weekend_day=True)
+
+    # D12 Sun 13.12 – repair day (no mock)
+    d = date(2026, 12, 13)
+    day = weekend(d,
+                  ("Repair 1: worst topic from mock 1 (write from blank)", "Set from the mock 1 review."),
+                  ("Repair 2: second topic from mock 1 + pattern drill", "Set from the mock 1 review."),
+                  "timed test on mock 1 weak spots", sunday=True)
+    for ev in day:
+        if ev.slot == "report":
+            ev.title = "Progress report + compendium + open mock 2 chat"
+            ev.desc = BUFFER_DESC + " Open the mock 2 chat and get the files (do not open them)."
+    E += day
+
+    # D13 Mon 14.12 – mock 2
+    E += mock(date(2026, 12, 14), 2, weekend_day=False, next_mock=False)
 
     # D14 Tue 15.12 – light day
     d = date(2026, 12, 15)
@@ -389,6 +422,15 @@ def build() -> list[Ev]:
         (date(2026, 12, 8), "b2"): "not done – D5 pandas 1-2 done instead",
         (date(2026, 12, 8), "b3"): "not done",
         (date(2026, 12, 8), "test"): "not done",
+        (date(2026, 12, 9), "b2"): "done 14:00-16:06 (60 %)",
+        (date(2026, 12, 9), "test"): "not done – taken 11.12",
+        (date(2026, 12, 9), "drill"): "not done",
+        (date(2026, 12, 9), "review"): "not done",
+        (date(2026, 12, 9), "b3"): "done 11.12 morning (92 %)",
+        (date(2026, 12, 10), "b1"): "not done",
+        (date(2026, 12, 10), "b2"): "not done",
+        (date(2026, 12, 10), "b3"): "not done",
+        (date(2026, 12, 10), "test"): "not done",
     }
     for ev in E:
         if (ev.d, ev.slot) in STATUS:
